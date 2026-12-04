@@ -1,0 +1,1374 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gốm cổ Việt Nam</title>
+<meta name="description" content="Chuyên khảo Gốm cổ Việt Nam: bản đồ 21 dòng gốm, toàn văn 24 chương, tra cứu, bảo vật quốc gia và bảo tàng. Người thực hiện: Ngô Anh Tuấn. Tài liệu nhằm mục đích tự nghiên cứu.">
+<meta name="author" content="Ngô Anh Tuấn">
+<meta name="theme-color" content="#14110e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gốm cổ Việt Nam">
+<meta property="og:description" content="Mười nghìn năm của đất, lửa và men. Người thực hiện: Ngô Anh Tuấn. Tài liệu nhằm mục đích tự nghiên cứu.">
+<meta property="og:image" content="https://tuanprintmedia-ux.github.io/gom-co-viet-nam/anh/image306.jpg">
+<meta property="og:url" content="https://tuanprintmedia-ux.github.io/gom-co-viet-nam/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314110e'/%3E%3Cpath d='M22 10h20v6c0 4 8 8 8 20 0 12-8 18-18 18S14 48 14 36c0-12 8-16 8-20z' fill='%23d9773a'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap">
+<style>
+/* Bố cục: dải thời gian ba miền ở trên, bản đồ sơ đồ và thẻ dòng gốm ở dưới; màu theo 5 bước công nghệ của Chương 2 */
+:root{
+  /* Lò nung: một nền tối duy nhất, màu lửa làm điểm nhấn, 5 màu men cho 5 chặng */
+  --bg:#14110e; --panel:#1d1915; --fg:#efe6d6; --muted:#a8998a; --line:#3a322b; --land:#2b2520; --sea:#171c1e;
+  --ember:#d9773a; --head:#e5a06b;
+  --s1:#a8714d; --s2:#c8693a; --s3:#7fa38c; --s4:#4f7bd0; --s5:#9a7d68;
+  --accent:#e5a06b;
+  --stage:radial-gradient(ellipse 70% 60% at 50% 40%,#4a3f35,#1a1613 85%); --banner:#6e3421;
+  --warm-bg:#241d17; --amber-bg:#2a2216; --warm-bd:#4e3d2c; --cool-bg:#1b2326; --cool-bd:#33494f;
+  --serif:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px;display:grid;gap:22px}
+header{display:grid;gap:6px}
+h1{font-family:var(--serif);font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:0;text-wrap:balance}
+.lede{color:var(--muted);max-width:68ch;margin:0}
+.controls{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip:focus-visible,.bar:focus-visible,.pin:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.label{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* dải thời gian */
+.tl-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+.tl{position:relative;min-width:960px;padding:8px 14px 10px 118px}
+.lane{position:relative;border-top:1px solid var(--line)}
+.lane:first-of-type{border-top:0}
+.lane-name{position:absolute;left:-106px;top:8px;width:96px;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.25}
+.bar{position:absolute;height:26px;border-radius:5px;border:0;padding:0 8px;font:500 12px/26px var(--sans);color:#fff;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;min-width:10px}
+.bar.live{border-top-right-radius:0;border-bottom-right-radius:0}
+.bar.live::after{content:"";position:absolute;right:0;top:0;bottom:0;width:18px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35))}
+.bar.dim{opacity:.22}
+.bar.sel{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fg)}
+.axis{position:relative;height:30px;margin-top:4px;border-top:1px solid var(--fg)}
+.tick{position:absolute;top:0;font-size:11.5px;color:var(--muted);transform:translateX(-50%);padding-top:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tick::before{content:"";position:absolute;left:50%;top:0;height:5px;border-left:1px solid var(--fg)}
+.gridline{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line);pointer-events:none}
+.tl-note{font-size:12px;color:var(--muted);padding:0 14px 10px}
+
+/* bản đồ + thẻ */
+.main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start}
+@media (max-width:820px){.main{grid-template-columns:1fr}}
+.map-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
+@media (max-width:820px){.map-box{position:static}}
+.map-box svg{width:100%;height:auto;display:block;max-height:78vh}
+.pin{cursor:pointer}
+.pin circle{stroke:var(--panel);stroke-width:1.5}
+.pin.approx circle{stroke-dasharray:2 2;stroke:var(--fg);stroke-width:1}
+.pin text{font:500 10.5px var(--sans);fill:var(--fg);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.pin.off{opacity:.15}
+.map-cap{font-size:12px;color:var(--muted);margin:8px 2px 0}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px 24px;display:grid;gap:16px;min-width:0}
+.card h2{font-family:var(--serif);font-size:1.75rem;line-height:1.2;margin:0;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.pill{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;border:1px solid var(--line);color:var(--muted)}
+.pill.stage{color:#fff;border:0}
+.pill.wait{border-color:var(--s2);color:var(--s2)}
+.era{font-family:var(--serif);font-size:1.05rem;color:var(--muted);margin:0}
+.summary{margin:0;max-width:68ch}
+dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 18px;margin:0}
+@media (max-width:520px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}
+dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:2px}
+dd{margin:0}
+.nav{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.nav button{font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:6px 12px;cursor:pointer;max-width:48%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav button:disabled{opacity:.35;cursor:default}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.gal.one{grid-template-columns:minmax(0,420px)}
+.gal figure{margin:0;display:grid;gap:6px;min-width:0}
+.ph{aspect-ratio:4/3;max-width:100%;background:var(--land);border-radius:6px;overflow:hidden;display:grid;place-items:center}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.ph.err img{display:none}
+.ph.err::after{content:"Ảnh chưa tải được";font-size:12px;color:var(--muted)}
+.gal figcaption{font-size:12.5px;line-height:1.4}
+.gal figcaption b{font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.gal figcaption .lg{display:block;width:max-content;margin-top:4px}
+.lg{font-size:12px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:5px;padding:1px 7px}
+.lg:hover{border-color:var(--accent)}
+/* ảnh trong sách */
+.prose .fig{margin:.8em 0;display:grid;gap:6px;scroll-margin-top:16px}
+.prose .fimgs{display:grid;gap:8px}
+.prose .fimgs.many{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.prose .fi{display:grid;gap:4px;align-content:start}
+.prose .fi img{margin:0;max-height:560px;width:auto;max-width:100%;object-fit:contain}
+.prose .fl{font-size:12.5px;color:var(--muted)}
+.prose figcaption,.prose .figcap{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13px;line-height:1.45}
+.prose .figcap{scroll-margin-top:16px;padding:4px 0}
+.prose .fn b{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.prose .fls{display:flex;flex-wrap:wrap;gap:6px}
+.prose .lg{font-size:12px}
+.prose .fnote{flex-basis:100%;font-size:12.5px;color:var(--muted)}
+.prose .fnote summary{cursor:pointer;width:max-content;font-size:12px;text-decoration:underline dotted}
+.prose .fnote p{margin:.3em 0}
+.prose a.xc{color:var(--head);font-weight:700;text-decoration:none;border-bottom:1.5px solid currentColor}
+.prose a.xc:hover{background:var(--warm-bg)}
+.prose .imgt-title{margin-top:1.2em}
+.prose .frame{display:grid;gap:8px;margin:.6em 0 1em}
+.prose .tw.frame{border-style:dashed}
+.prose .fcode{margin:0;font-size:13px}
+.prose td.fcode-cell{vertical-align:middle}
+.prose .ane{scroll-margin-top:16px}
+.prose .ane{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:0 0 14px}
+.prose .ane p{font-size:14px;margin:0 0 .4em}
+.prose a.xb{font-size:12px;font-weight:600;text-decoration:none;color:var(--accent);margin-left:6px;white-space:nowrap}
+.prose a.xr{text-decoration:underline dotted;text-underline-offset:2px}
+.prose :target{outline:2px solid var(--s2);outline-offset:4px;border-radius:4px}
+.press{display:inline-block;margin-top:4px;font-size:11px;font-weight:600;color:var(--s2);border:1px solid var(--s2);border-radius:4px;padding:0 6px}
+.noimg{border:1.5px dashed var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:4px;font-size:13px;color:var(--muted)}
+/* ===== Lò nung: thanh trên và trang chính ===== */
+body{font-weight:300}
+b,strong,h3,dt,.label,.chip,button{font-weight:600}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);margin-top:-12px;padding-top:12px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.mark{font-family:var(--serif);font-size:1.5rem;font-weight:600;letter-spacing:.01em;text-decoration:none;color:var(--fg);white-space:nowrap}
+.mark i{font-style:italic;color:var(--ember);font-weight:500}
+.topbar .tabs{border-bottom:0;margin-top:0;min-width:0;max-width:100%}
+.topbar>*{min-width:0}
+.wrap>*,.view>*,.hhero>*{min-width:0}
+.topbar .tabs a{border-radius:999px;border-bottom:0;padding:7px 12px;margin:0}
+.topbar .tabs a:hover{background:var(--land);color:var(--fg)}
+.topbar .tabs a[aria-current="page"]{background:var(--fg);color:var(--bg)}
+.topbar .tabs a b{background:transparent;color:var(--ember);font-family:var(--serif);font-size:16px;width:auto;height:auto;margin-right:5px}
+.topbar .tabs a[aria-current="page"] b{background:transparent;color:var(--banner)}
+@media (max-width:700px){.topbar .tabs a{font-size:0;padding:6px 10px}.topbar .tabs a b{font-size:17px;margin:0}#tab-home{font-size:13px!important}}
+.eyebrow{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500}
+#view-home{gap:0}
+.hhero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(20px,5vw,64px) clamp(28px,5vw,56px)}
+@media (max-width:860px){.hhero{grid-template-columns:1fr}}
+.htitle{font-family:var(--serif);font-weight:600;font-size:clamp(3.4rem,10vw,7.4rem);line-height:.88;letter-spacing:-.01em;margin:18px 0 22px}
+.htitle em{display:block;font-style:italic;font-weight:500;color:var(--ember)}
+.hlead{font-size:clamp(1.02rem,1.6vw,1.2rem);max-width:46ch;color:#d9cdb9;margin:0 0 26px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:500;font-size:14.5px;padding:12px 20px;border-radius:999px;border:1px solid var(--line);color:var(--fg);transition:background .2s,border-color .2s}
+.btn.main{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn:hover{border-color:var(--fg)}
+#view-home .hsearch{margin-top:16px;max-width:520px}
+#view-home .hsearch input{background:var(--panel);border-color:var(--line);border-radius:999px;padding:10px 16px}
+#view-home .hsearch button{border-radius:999px;background:var(--ember);color:#1a120b}
+/* chế độ sửa nội dung */
+.editbtn{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--ember);color:var(--ember);background:transparent;border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.editbtn:hover,.editbtn[aria-pressed="true"]{background:var(--ember);color:#1a120b}
+body.editing [data-ek]{outline:1.5px dashed var(--ember);outline-offset:4px;border-radius:2px;cursor:text}
+body.editing [data-ek]:focus{outline-style:solid;background:rgba(217,119,58,.07)}
+#editbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;width:min(760px,calc(100% - 24px));background:#241d17;border:1px solid var(--ember);border-radius:12px;padding:10px 14px;box-shadow:0 12px 40px rgba(0,0,0,.5);font-size:13.5px}
+#editbar .eb-actions{display:flex;gap:8px;flex-wrap:wrap}
+#editbar button{font:inherit;font-size:13px;font-weight:600;border-radius:999px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--fg)}
+#editbar .eb-main{background:var(--ember);border-color:var(--ember);color:#1a120b}
+#editbar .eb-ghost:hover{border-color:var(--fg)}
+#edit-msg{min-width:0}
+/* hình chìm hoa văn */
+:root{--motif:none}
+.hhero{position:relative;isolation:isolate}
+.hhero::before{content:"";position:absolute;inset:-10px calc(-1 * max(16px,env(safe-area-inset-right,0px))) -10px calc(-1 * max(16px,env(safe-area-inset-left,0px)));z-index:-1;pointer-events:none;background:var(--motif) 0 0/360px 180px repeat;opacity:.09;
+  -webkit-mask-image:radial-gradient(ellipse 85% 95% at 30% 50%,#000 40%,transparent 85%);mask-image:radial-gradient(ellipse 85% 95% at 30% 50%,#000 40%,transparent 85%)}
+.art-intro{position:relative;isolation:isolate;overflow:hidden}
+.art-intro::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--motif) 0 0/300px 150px repeat;opacity:.22;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000);mask-image:linear-gradient(90deg,transparent 30%,#000)}
+footer{position:relative}
+footer::before{content:"";display:block;height:60px;margin-bottom:16px;background:var(--motif) 0 -2px/240px 120px repeat-x;opacity:.28}
+.byline{margin:22px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
+.byline b{font-family:var(--serif);font-size:1.3rem;color:var(--fg);font-weight:600}
+.byline span{font-size:12.5px;letter-spacing:.04em;color:var(--ember)}
+footer .credit-line{display:grid;gap:2px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+footer .credit-line b{font-family:var(--serif);font-size:1.25rem;color:var(--fg);font-weight:600}
+footer .credit-line span:last-child{color:var(--fg)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:30px;border-top:1px solid var(--line)}
+.stats div{padding:14px 10px 0 0}
+.stats b{display:block;font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:600;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.stats span{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+@media (max-width:480px){.stats{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}}
+.vitrine{position:relative;display:block;aspect-ratio:4/5;max-width:100%;border-radius:4px;overflow:hidden;text-decoration:none;color:var(--fg);background:radial-gradient(ellipse 70% 55% at 50% 38%,#4a3f35 0%,#231e19 55%,#14110e 100%)}
+.vitrine img{position:absolute;inset:6% 8% 14%;width:84%;height:80%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));transition:transform .5s}
+.vitrine:hover img{transform:scale(1.02)}
+.vitrine::after{content:"";position:absolute;left:18%;right:18%;bottom:11%;height:16px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%)}
+.vcap{position:absolute;left:0;right:0;bottom:0;padding:16px 20px;display:flex;justify-content:space-between;gap:12px;align-items:end;font-size:12.5px;color:#cfc2ae;background:linear-gradient(transparent,rgba(10,8,6,.85));z-index:1}
+.vcap b{display:block;font-family:var(--serif);font-size:1.25rem;color:var(--fg)}
+.tag{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ember);color:var(--ember);padding:3px 8px;border-radius:3px;white-space:nowrap}
+.hsec{padding-block:clamp(36px,6vw,80px);border-top:1px solid var(--line)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.sh h2{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4.6vw,3.3rem);line-height:1;margin:8px 0 0;text-wrap:balance}
+.sh p{max-width:44ch;margin:0;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.tiles{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}}
+.tile{scroll-snap-align:start;display:grid;grid-template-rows:auto 1fr;border-radius:6px;overflow:hidden;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:var(--fg)}
+.glaze{aspect-ratio:1/1.05;position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 45% at 32% 26%,rgba(255,255,255,.28),transparent 60%),radial-gradient(ellipse 90% 70% at 70% 110%,rgba(0,0,0,.45),transparent 60%),var(--c)}
+.glaze::before{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 5px),#9b8670}
+.glaze::after{content:"";position:absolute;left:0;right:0;bottom:22%;height:7px;background:linear-gradient(var(--c),transparent);filter:blur(2px)}
+.glaze img{position:absolute;right:8%;bottom:14%;width:46%;height:56%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5));transition:transform .35s;z-index:1}
+.tile:hover .glaze img{transform:translateY(-4px) scale(1.04)}
+.glaze .n{position:absolute;left:14px;top:10px;font-family:var(--serif);font-size:2.6rem;font-weight:600;color:rgba(255,255,255,.9);line-height:1}
+.tile .tx{padding:14px 16px 16px;display:grid;gap:4px;align-content:start}
+.tile h3{margin:0;font-family:var(--serif);font-size:1.3rem;line-height:1.1}
+.tile .when{font-size:12.5px;color:var(--muted)}
+.tile .deg{font-size:12.5px;color:var(--ember);font-variant-numeric:tabular-nums;font-weight:500}
+.tile .ex{font-size:13px;color:#cfc2ae}
+.thermo{margin-top:40px}
+.hbar{position:relative;height:10px;border-radius:999px;background:linear-gradient(90deg,#4a2b1a 0%,#8a3b16 25%,#d0581e 50%,#f4a34a 75%,#fff2c8 100%)}
+.range{position:absolute;top:-22px;height:6px;border-radius:3px;background:var(--c);box-shadow:0 0 0 2px var(--bg)}
+.hticks{position:relative;height:28px;margin-top:10px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.thermo-cap{font-size:12px;color:var(--muted)}
+.ways{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.way{grid-column:span 2;position:relative;display:grid;align-content:end;min-height:300px;border-radius:6px;overflow:hidden;text-decoration:none;color:var(--fg);background:var(--panel);border:1px solid var(--line);isolation:isolate}
+.way.big{grid-column:span 3;min-height:360px}
+@media (max-width:900px){.ways{grid-template-columns:1fr}.way,.way.big{grid-column:auto;min-height:250px}}
+.way img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.55;transition:opacity .35s,transform .6s}
+.way::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,17,14,.1) 20%,rgba(20,17,14,.92) 78%)}
+.way:hover img{opacity:.75;transform:scale(1.03)}
+.way .in{padding:22px;display:grid;gap:6px}
+.way .k{font-family:var(--serif);font-size:3.6rem;line-height:.8;font-weight:600;color:var(--ember)}
+.way h3{margin:0;font-family:var(--serif);font-size:1.7rem;line-height:1.05}
+.way p{margin:0;font-size:13.5px;color:#d3c7b3;max-width:42ch}
+.way .go{font-size:12.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,250px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.tr{scroll-snap-align:start;text-decoration:none;color:var(--fg);display:grid;gap:10px}
+.tr .st{aspect-ratio:3/4;border-radius:4px;background:var(--stage);display:grid;place-items:center;overflow:hidden}
+.tr img{width:82%;height:80%;object-fit:contain;filter:drop-shadow(0 16px 20px rgba(0,0,0,.55));transition:transform .35s}
+.tr:hover img{transform:scale(1.05)}
+.tr h3{margin:0;font-family:var(--serif);font-size:1.2rem;line-height:1.15}
+.tr p{margin:0;font-size:12.5px;color:var(--muted)}
+#view-home .mus{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.mu{text-decoration:none;color:var(--fg);display:grid;gap:8px}
+.mu .mph{aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:var(--land)}
+.mu img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.85);transition:filter .3s}
+.mu:hover img{filter:none}
+.mu b{font-weight:500;font-size:13.5px;line-height:1.3}
+.mu span{font-size:12px;color:var(--muted)}
+/* các phần A–E trên nền tối */
+.card h2,.acard h3,.amain h2,.mcard h3,.art-intro h2,.rh h1{font-family:var(--serif)}
+.card h2{font-size:2.1rem;font-weight:600}
+.rh h1{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:600}
+.art-intro{background:radial-gradient(ellipse 80% 120% at 85% 0%,#5a2a18,transparent 60%),var(--banner)}
+.prose h2{font-size:1.65rem;font-weight:600}
+.prose{font-weight:300}
+.bar{color:#fff}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.tabs a{font-weight:600;font-size:14px;color:var(--muted);text-decoration:none;padding:8px 12px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs a b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;background:var(--line);color:var(--fg);font-size:12px;margin-right:6px}
+.tabs a[aria-current="page"] b{background:var(--fg);color:var(--bg)}
+/* trang chính */
+.home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+@media (max-width:860px){.home{grid-template-columns:1fr}}
+.hthumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hthumbs a{display:grid;gap:4px;text-decoration:none;color:var(--fg);font-size:11.5px;line-height:1.3}
+.hthumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:var(--stage)}
+/* D: bảo vật và hiện vật */
+.art-intro{background:var(--banner);color:#fff;border-radius:12px;padding:24px clamp(16px,4vw,36px);display:grid;gap:8px}
+.art-intro .label{color:rgba(255,255,255,.75)}
+.art-intro h2{font-family:var(--serif);font-size:clamp(1.4rem,3vw,2rem);margin:0;text-wrap:balance}
+.art-intro p{margin:0;max-width:72ch;color:rgba(255,255,255,.88)}
+#art-list{display:grid;gap:18px}
+.art-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.acard{display:grid;text-decoration:none;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.acard:hover{border-color:var(--fg)}
+.acard .im{aspect-ratio:4/3;background:var(--stage);display:grid;place-items:center;overflow:hidden}
+.acard .im img{width:100%;height:100%;object-fit:contain;transition:transform .3s}
+.acard:hover .im img{transform:scale(1.04)}
+.acard .tx{padding:12px 14px 14px;display:grid;gap:4px}
+.acard h3{margin:0;font-size:14px;letter-spacing:.03em;text-transform:uppercase;color:var(--head);line-height:1.35}
+.acard p{margin:0;font-size:13px;color:var(--muted)}
+.badge{justify-self:start;font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:4px;padding:2px 7px;background:var(--banner);color:#fff}
+.badge.alt{background:var(--land);color:var(--fg)}
+#view-mus{gap:18px}
+.mus-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;align-items:start}
+.mus-grp{grid-column:1/-1;font-family:var(--serif);font-size:1.25rem;margin:8px 0 -6px;color:var(--head)}
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;scroll-margin-top:16px}
+.mcard .im{aspect-ratio:16/9;background:var(--stage);display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:2px;overflow:hidden}
+.mcard .im img{width:100%;height:100%;object-fit:cover;display:block}
+.mcard .im .ph0{display:grid;place-items:center;color:rgba(255,255,255,.85);font:700 2.4rem var(--serif);letter-spacing:.04em}
+.mcard .im.one{display:block;position:relative}
+.mcard .credit{position:absolute;left:0;right:0;bottom:0;font-size:10.5px;color:#fff;text-decoration:none;background:linear-gradient(transparent,rgba(0,0,0,.65));padding:14px 10px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mstrip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px;background:var(--stage)}
+.mcard .tx{padding:14px 16px 16px;display:grid;gap:8px}
+.mcard h3{margin:0;font-size:15px;line-height:1.35;color:var(--head);text-transform:uppercase;letter-spacing:.02em}
+.mcard .city{font-size:12.5px;color:var(--muted);font-weight:600}
+.mcard .addr{font-size:13.5px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.mcard .addr .chk{font-size:11px;font-weight:600;color:var(--s2);border:1px solid var(--s2);border-radius:4px;padding:0 5px}
+.mcard .note{font-size:13.5px;margin:0;color:var(--fg)}
+.mcard .chs{display:flex;flex-wrap:wrap;gap:5px}
+.mcard .chs a{font-size:12px;text-decoration:none;color:var(--fg);background:var(--land);border-radius:5px;padding:2px 7px;font-variant-numeric:tabular-nums}
+.mcard .chs a:hover{background:var(--fg);color:var(--bg)}
+.mcard .ws{display:flex;flex-wrap:wrap;gap:6px}
+.mcard .sub{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.adet{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:520px}
+.arail{background:var(--banner);display:flex;flex-direction:column}
+.arail button{font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.8);background:none;border:0;border-bottom:1px solid rgba(255,255,255,.12);padding:18px 10px;cursor:pointer;text-align:center}
+.arail button[aria-selected="true"]{background:rgba(0,0,0,.25);color:#fff;box-shadow:inset 3px 0 0 #fff}
+.arail a{margin-top:auto;font-size:12px;color:#fff;text-align:center;padding:14px 8px;text-decoration:none;opacity:.85}
+.amain{padding:20px clamp(16px,3vw,32px) 28px;display:grid;gap:16px;align-content:start;min-width:0}
+.crumb{font-size:12.5px;color:var(--muted)}
+.crumb a{color:var(--muted)}
+.ahero{background:var(--stage);border-radius:8px;display:grid;place-items:center;max-height:440px;overflow:hidden}
+.ahero img{max-width:100%;max-height:440px;object-fit:contain;display:block}
+.amain h2{font-family:var(--serif);font-size:clamp(1.4rem,3vw,1.9rem);margin:0;text-transform:uppercase;letter-spacing:.02em;color:var(--head);text-wrap:balance}
+.afacts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:0}
+.afacts dt{font-weight:700;font-size:13.5px;color:var(--fg);text-transform:none;letter-spacing:0}
+.afacts dd{margin:0}
+@media (max-width:560px){.afacts{grid-template-columns:1fr;gap:0}.afacts dd{margin-bottom:8px}}
+.atext{max-width:72ch;margin:0;line-height:1.7}
+.agal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.agal figure{margin:0;display:grid;gap:6px}
+.agal .ph{aspect-ratio:1;background:var(--stage)}
+.agal figcaption{font-size:13px}
+.alinks{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.alinks a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.alinks a:hover{border-color:var(--fg)}
+.alinks small{color:var(--muted)}
+.anav{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.anav a{font-size:13px;color:var(--fg);text-decoration:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:720px){
+  .adet{grid-template-columns:1fr}
+  .arail{flex-direction:row;overflow-x:auto;position:sticky;top:env(safe-area-inset-top,0px);z-index:4}
+  .arail button{flex:1 0 auto;padding:12px 14px;border-bottom:0;font-size:12px}
+  .arail button[aria-selected="true"]{box-shadow:inset 0 -3px 0 #fff}
+  .arail a{display:none}
+}
+.hcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;gap:12px;min-width:0}
+.hk{width:40px;height:40px;border-radius:9px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font:700 1.3rem var(--serif)}
+.hcard h2{font-family:var(--serif);font-size:1.45rem;margin:0}
+.hcard h2 a{color:var(--fg);text-decoration:none}
+.hcard h2 a:hover{text-decoration:underline}
+.hcard p{margin:0;color:var(--muted)}
+.hlist{display:flex;flex-wrap:wrap;gap:6px}
+.hlist a{font-size:12.5px;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:3px 10px;display:inline-flex;align-items:center;gap:6px}
+.hlist a i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.hlist a:hover{border-color:var(--fg)}
+.hgrp{width:100%;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:4px}
+.hparts{margin:0;padding:0;list-style:none;display:grid;gap:2px;font-size:13.5px}
+.hparts a{color:var(--fg);text-decoration:none;display:flex;justify-content:space-between;gap:10px;padding:5px 8px;border-radius:5px}
+.hparts a:hover{background:var(--land)}
+.hparts small{color:var(--muted);white-space:nowrap}
+.hsearch{display:flex;gap:6px}
+.hsearch input{flex:1;min-width:0;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.hsearch button{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:6px;padding:8px 14px;background:var(--fg);color:var(--bg);cursor:pointer}
+/* thẻ tóm tắt đánh số */
+.sec{display:grid;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.sec h3{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.sec h3 span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--fg);color:var(--bg);font-size:12px;letter-spacing:0}
+.sec p{margin:0}
+.sec ul{margin:0;padding-left:1.1em}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+/* B: cấu trúc sách */
+.ov{display:grid;gap:22px}
+.ovp{display:grid;gap:6px}
+.ovp h2{font-family:var(--serif);font-size:1.15rem;margin:0;color:var(--head)}
+.ovc{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.ovc a{display:grid;gap:4px;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg)}
+.ovc a:hover{border-color:var(--fg)}
+.ovc b{font-weight:600;line-height:1.35}
+.ovc small{color:var(--muted);font-size:12px;line-height:1.4}
+.rcol{min-width:0;display:grid;gap:10px}
+.mbar{display:none}
+.drawer-head{display:none}
+@media (max-width:900px){
+  .mbar{display:flex;align-items:center;gap:10px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+  .mbar button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:6px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+  #mbar-t{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .toc-box{position:fixed !important;inset:0;z-index:60;max-height:none;background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s}
+  .toc-box.open{transform:none;visibility:visible}
+  .drawer-head{display:flex;justify-content:space-between;align-items:center}
+  .drawer-head button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:6px;padding:6px 12px}
+  .reader{padding:20px 16px 28px}
+  .prose{font-size:16px}
+}
+/* C: chỉ mục */
+.ix-search{display:grid;gap:8px;max-width:760px}
+.ix-tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end}
+.ix-filter{min-width:220px;flex:0 1 300px}
+.az{display:flex;flex-wrap:wrap;gap:4px}
+.az a{font-size:13px;font-weight:600;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:2px 8px;min-width:28px;text-align:center}
+.ix-list{display:grid;gap:18px}
+.ix-letter{display:grid;gap:2px}
+.ix-letter>h3{font-family:var(--serif);font-size:1.3rem;margin:0 0 4px;border-bottom:1px solid var(--line);padding-bottom:4px;scroll-margin-top:12px}
+.ixe{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:4px 16px;padding:8px 0;border-bottom:1px dashed var(--line)}
+@media (max-width:640px){.ixe{grid-template-columns:1fr}}
+.ixe .t{font-weight:600}
+.ixe .d{grid-column:1/-1;font-size:13px;color:var(--muted);max-width:90ch}
+.ixe .h{display:flex;flex-wrap:wrap;gap:5px}
+.ixe .h a{font-size:12.5px;text-decoration:none;color:var(--fg);background:var(--land);border-radius:5px;padding:2px 8px;font-variant-numeric:tabular-nums}
+.ixe .h a:hover{background:var(--fg);color:var(--bg)}
+#results2{display:grid;gap:2px;font-size:13.5px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:6px;max-height:420px;overflow:auto}
+#results2 a{display:block;padding:6px 8px;border-radius:5px;color:var(--fg);text-decoration:none}
+#results2 a:hover{background:var(--land)}
+#results2 b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+#results2 mark{background:color-mix(in srgb,var(--s2) 35%,transparent);color:inherit}
+.tabs a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--fg)}
+.tabs a:focus-visible{outline:2px solid var(--accent)}
+.view{display:grid;gap:22px}
+/* sách */
+.book{display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:900px){.book{grid-template-columns:1fr}}
+.toc-box{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px);overflow:auto;display:grid;gap:14px;align-content:start;padding-right:4px}
+@media (max-width:900px){.toc-box{position:static;max-height:none}}
+.search{display:grid;gap:6px}
+.search input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg);width:100%}
+#results{display:grid;gap:2px;font-size:13px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:6px}
+#results a{display:block;padding:6px 8px;border-radius:5px;color:var(--fg);text-decoration:none}
+#results a:hover,#results a:focus-visible{background:var(--land)}
+#results b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+#results mark,.reader mark{background:color-mix(in srgb,var(--s2) 35%,transparent);color:inherit;border-radius:2px}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+#toc{display:grid;gap:12px;margin-top:8px;font-size:13.5px}
+#toc .part{display:grid;gap:1px}
+#toc .pt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:0 8px 2px}
+#toc a{color:var(--fg);text-decoration:none;padding:4px 8px;border-radius:5px;line-height:1.35;display:block}
+#toc a:hover{background:var(--land)}
+#toc a[aria-current="page"]{background:var(--fg);color:var(--bg)}
+#toc .sub{display:grid;margin:2px 0 4px 10px;border-left:1px solid var(--line)}
+#toc .sub a{font-size:12.5px;color:var(--muted);padding:3px 8px}
+.reader{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px clamp(16px,4vw,44px) 36px}
+.rh{display:grid;gap:4px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.rh h1{font-family:var(--serif);font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.2;margin:0;text-wrap:balance}
+.prose{font-size:15.5px;line-height:1.7}
+.prose>h1{display:none}
+.prose p{margin:0 0 .75em;max-width:74ch}
+.prose h2{font-family:var(--serif);font-size:1.35rem;line-height:1.3;margin:1.6em 0 .5em;color:var(--head);text-wrap:balance;scroll-margin-top:16px}
+.prose h3{font-size:1.05rem;margin:1.3em 0 .4em;scroll-margin-top:16px}
+.prose ul{margin:0 0 .9em;padding-left:1.3em;max-width:72ch}
+.prose li{margin:.2em 0}
+.prose a{color:var(--accent);overflow-wrap:anywhere}
+.prose img{max-width:100%;height:auto;display:block;border-radius:4px;margin:.2em 0}
+.prose p.th{font-weight:600}
+.prose .box{border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:1em 0}
+.prose .box p:last-child{margin-bottom:0}
+.prose .f-banner{background:var(--banner);color:#fff;border-color:var(--banner)}
+.prose .f-banner a{color:#fff}
+.prose .f-warm{background:var(--warm-bg);border-color:var(--warm-bd)}
+.prose .f-amber{background:var(--amber-bg);border-color:var(--warm-bd)}
+.prose .f-cool{background:var(--cool-bg);border-color:var(--cool-bd)}
+.prose .tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:8px}
+.prose table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.5}
+.prose td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;min-width:110px}
+.prose td p{margin:0 0 .35em}
+.prose table.imgt td{min-width:180px}
+.prose td.f-banner{font-weight:600}
+.rnav{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:28px;padding-top:16px}
+.rnav a{font-size:13.5px;color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:8px 12px;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rnav a.off{visibility:hidden}
+.loading{color:var(--muted)}
+.readlink{font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none}
+footer{font-size:12.5px;color:var(--muted);max-width:80ch}
+@media (prefers-reduced-motion:no-preference){.bar,.pin{transition:opacity .2s}}
+</style>
+<style>img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header class="topbar">
+    <a class="mark" href="#trang-chu">Gốm cổ <i>Việt Nam</i></a>
+    <nav class="tabs" aria-label="Các phần của trang">
+      <a href="#trang-chu" id="tab-home">Trang chính</a>
+      <a href="#nghien-cuu" id="tab-map"><b>A</b> Nghiên cứu nhanh</a>
+      <a href="#sach" id="tab-book"><b>B</b> Nội dung chi tiết</a>
+      <a href="#tra-cuu" id="tab-index"><b>C</b> Tra cứu</a>
+      <a href="#hien-vat" id="tab-art"><b>D</b> Bảo vật và hiện vật</a>
+      <a href="#bao-tang" id="tab-mus"><b>E</b> Bảo tàng</a>
+    </nav>
+    <button type="button" id="edit-toggle" class="editbtn" hidden>✎ Sửa nội dung</button>
+  </header>
+
+  <div id="view-home" class="view" hidden>
+    <div class="hhero">
+      <div>
+        <div class="eyebrow">Chuyên khảo · 14 phần · 24 chương</div>
+        <h1 class="htitle">Gốm cổ <em>Việt Nam</em></h1>
+        <p class="hlead">Mười nghìn năm của đất, lửa và men. Từ nồi đáy nhọn thời Đá mới, bát bồng Phùng Nguyên, mộ chum Sa Huỳnh, bình kendi Óc Eo, đất nung Chăm, gốm hoa nâu Lý – Trần, hoa lam Chu Đậu, đồ thờ thời Mạc đến đồ sứ ký kiểu thời Nguyễn và những làng gốm vẫn còn đỏ lửa hôm nay.</p>
+        <div class="ctas">
+          <a class="btn main" href="#sach">Đọc sách →</a>
+          <a class="btn" href="#nghien-cuu">Xem bản đồ dòng gốm</a>
+        </div>
+        <form id="home-q-form" class="hsearch"><input type="search" id="home-q" placeholder="Tìm trong sách: men ngọc, Xóm Rền, IMG-16.01…" aria-label="Tìm trong sách"><button type="submit">Tìm</button></form>
+        <p class="byline">Người thực hiện: <b>Ngô Anh Tuấn</b><br><span>Tài liệu nhằm mục đích tự nghiên cứu</span></p>
+        <div class="stats">
+          <div><b>24</b><span>chương</span></div>
+          <div><b>21</b><span>dòng gốm</span></div>
+          <div><b>439</b><span>ảnh</span></div>
+          <div><b>14</b><span>hiện vật tiêu biểu</span></div>
+          <div><b>38</b><span>bảo tàng</span></div>
+        </div>
+      </div>
+      <a class="vitrine" href="#hv-binh-thien-nga">
+        <img src="anh/image306.jpg" alt="Bình gốm hoa lam vẽ thiên nga">
+        <span class="vcap"><span><b>Bình hoa lam vẽ thiên nga</b>Tàu cổ Cù Lao Chàm · thế kỷ XV · cao 56,5 cm</span><span class="tag">Bảo vật quốc gia</span></span>
+      </a>
+    </div>
+
+    <section class="hsec">
+      <div class="sh"><div><div class="eyebrow">Diễn tiến 10.000 năm · Chương 2</div><h2>Năm chặng của gốm Việt</h2></div>
+        <p>Mỗi chặng là một bước tiến về đất, cách tạo dáng và độ nóng của lò. Màu ô là màu đặc trưng của chặng, như một viên men thử.</p></div>
+      <div class="tiles">
+        <a class="tile" href="#da-but" style="--c:var(--s1)"><div class="glaze"><span class="n">1</span><img src="anh/image21.jpg" alt=""></div><div class="tx"><h3>Đất nung nặn tay</h3><span class="when">Khoảng 10.000 – 4.000 năm trước</span><span class="deg">500 – 650°C · nung lộ thiên</span><span class="ex">Đa Bút, Quỳnh Văn, Hạ Long</span></div></a>
+        <a class="tile" href="#phung-nguyen" style="--c:var(--s2)"><div class="glaze"><span class="n">2</span><img src="anh/image100.jpg" alt=""></div><div class="tx"><h3>Đất nung bàn xoay</h3><span class="when">Khoảng 4.000 – 2.000 năm trước</span><span class="deg">650 – 900°C</span><span class="ex">Phùng Nguyên, Đông Sơn, Sa Huỳnh, Đồng Nai</span></div></a>
+        <a class="tile" href="#ly-tran" style="--c:var(--s3)"><div class="glaze"><span class="n">3</span><img src="anh/image4.jpg" alt=""></div><div class="tx"><h3>Lò bầu: sành và men</h3><span class="when">Thế kỷ I – XIV</span><span class="deg">1.050 – 1.200°C</span><span class="ex">Bắc thuộc, Óc Eo, Champa, Lý – Trần</span></div></a>
+        <a class="tile" href="#chu-dau" style="--c:var(--s4)"><div class="glaze"><span class="n">4</span><img src="anh/image5.jpg" alt=""></div><div class="tx"><h3>Men vẽ, hàng xuất khẩu</h3><span class="when">Thế kỷ XV – XVI</span><span class="deg">1.200 – 1.250°C · bán sứ</span><span class="ex">Chu Đậu hoa lam, gốm thời Mạc</span></div></a>
+        <a class="tile" href="#lang-nghe" style="--c:var(--s5)"><div class="glaze"><span class="n">5</span><img src="anh/image3.jpg" alt=""></div><div class="tx"><h3>Làng nghề nhiều vùng</h3><span class="when">Thế kỷ XVI – nay</span><span class="deg">Tùy lò, tùy làng</span><span class="ex">Bát Tràng, Thổ Hà, Bàu Trúc, Cây Mai, Lái Thiêu</span></div></a>
+      </div>
+      <div class="thermo" aria-label="Thước hỏa độ">
+        <div class="hbar">
+          <span class="range" style="--c:var(--s1);left:0%;width:18.75%"></span>
+          <span class="range" style="--c:var(--s2);left:18.75%;width:31.25%;top:-30px"></span>
+          <span class="range" style="--c:var(--s3);left:68.75%;width:18.75%"></span>
+          <span class="range" style="--c:var(--s4);left:87.5%;width:6.25%;top:-30px"></span>
+        </div>
+        <div class="hticks"><span style="left:0%;transform:none">500°C</span><span style="left:25%">700°C</span><span style="left:50%">900°C</span><span style="left:75%">1.100°C</span><span style="left:100%;transform:translateX(-100%)">1.300°C</span></div>
+        <div class="thermo-cap">Thước hỏa độ: các vạch màu phía trên là khoảng nhiệt độ nung của từng chặng, theo số liệu trong sách.</div>
+      </div>
+    </section>
+
+    <section class="hsec">
+      <div class="sh"><div><div class="eyebrow">Năm cách dùng tài liệu</div><h2>Bắt đầu từ đâu?</h2></div><p>Xem nhanh trên bản đồ, đọc toàn văn, tra một thuật ngữ, ngắm bảo vật hoặc lên kế hoạch đi bảo tàng.</p></div>
+      <div class="ways">
+        <a class="way big" href="#nghien-cuu"><img src="anh/image22.jpg" alt=""><div class="in"><span class="k">A</span><h3>Nghiên cứu nhanh</h3><p>Bản đồ và dải thời gian 21 dòng gốm. Mỗi dòng có tóm tắt vị trí, đặc điểm, loại hình, bảo tàng và ảnh.</p><span class="go">Mở bản đồ →</span></div></a>
+        <a class="way big" href="#sach"><img src="anh/image2.jpg" alt=""><div class="in"><span class="k">B</span><h3>Nội dung chi tiết</h3><p>Toàn văn 24 chương, phần kết và 5 phụ lục, đọc được trên máy tính và điện thoại.</p><span class="go">Đọc sách →</span></div></a>
+        <a class="way" href="#tra-cuu"><img src="anh/image25.jpg" alt=""><div class="in"><span class="k">C</span><h3>Tra cứu</h3><p>Chỉ mục văn hóa, di chỉ, thuật ngữ, bảo tàng, mã ảnh và tìm kiếm toàn văn.</p><span class="go">Tra cứu →</span></div></a>
+        <a class="way" href="#hien-vat"><img src="anh/image278.jpg" alt=""><div class="in"><span class="k">D</span><h3>Bảo vật và hiện vật</h3><p>Bảo vật quốc gia bằng gốm và các hồ sơ hiện vật tiêu biểu.</p><span class="go">Xem bảo vật →</span></div></a>
+        <a class="way" href="#bao-tang"><img src="anh/bt-btlsqg.jpg" alt=""><div class="in"><span class="k">E</span><h3>Bảo tàng</h3><p>38 bảo tàng trong và ngoài nước mà sách đã tham khảo.</p><span class="go">Xem bảo tàng →</span></div></a>
+      </div>
+    </section>
+
+    <section class="hsec">
+      <div class="sh"><div><div class="eyebrow">Bảo vật quốc gia bằng gốm</div><h2>Dưới đèn trưng bày</h2></div><p>Sáu bảo vật được phân tích trong sách. Kéo ngang để xem thêm.</p></div>
+      <div class="rail" id="home-d"></div>
+    </section>
+
+    <section class="hsec">
+      <div class="sh"><div><div class="eyebrow">Nơi lưu giữ</div><h2>Bảo tàng trên khắp thế giới</h2></div><p>Từ số 1 Tràng Tiền đến Paris, London, New York và Tokyo.</p></div>
+      <div class="mus" id="home-e"></div>
+    </section>
+  </div>
+
+  <div id="view-mus" class="view" hidden>
+    <div class="art-intro">
+      <div class="label">E · Bảo tàng</div>
+      <h2>Bảo tàng sách đã tham khảo</h2>
+      <p>Danh mục các bảo tàng có hiện vật, hình ảnh hoặc hồ sơ được dùng trong chuyên khảo. Ảnh tòa nhà lấy từ Wikimedia Commons (ghi tác giả và giấy phép trên ảnh); nơi chưa có ảnh tòa nhà thì hiện ảnh hiện vật trong sách chụp tại đó. Địa chỉ có nhãn “cần đối chiếu” là phần bổ sung ngoài sách, nên kiểm tra lại trước khi in hoặc đi thực địa.</p>
+    </div>
+    <div class="ix-tools">
+      <div class="chips" id="mus-filter" role="group" aria-label="Lọc theo vùng"></div>
+      <label class="search ix-filter"><span class="label">Tìm bảo tàng</span><input type="search" id="mus-q" placeholder="Tên, thành phố, quốc gia" autocomplete="off"></label>
+    </div>
+    <div class="mus-grid" id="mus-grid"><p class="loading">Đang nạp danh mục bảo tàng…</p></div>
+  </div>
+
+  <div id="view-art" class="view" hidden>
+    <div id="art-list">
+      <div class="art-intro">
+        <div class="label">D · Bảo vật và hiện vật</div>
+        <h2>Bảo vật quốc gia và hồ sơ hiện vật gốm</h2>
+        <p>Các hiện vật được chuyên khảo phân tích kỹ: bảy hiện vật bằng gốm đã được công nhận là Bảo vật quốc gia, cùng các hồ sơ hiện vật tiêu biểu dùng làm mẫu khảo tả. Thông số lấy từ sách; chỗ nào sách ghi cần đối chiếu thì giữ nguyên lưu ý đó.</p>
+      </div>
+      <div class="chips" id="art-filter" role="group" aria-label="Lọc hiện vật"></div>
+      <div class="art-grid" id="art-grid"></div>
+    </div>
+    <div id="art-detail" hidden></div>
+  </div>
+
+  <div id="view-map" class="view" hidden>
+  <p class="lede"><b>A. Nghiên cứu nhanh.</b> Mỗi thanh màu là một dòng gốm, đặt theo miền và theo thời gian. Bấm vào một thanh hoặc một điểm trên bản đồ để xem tóm tắt.</p>
+  <div class="controls">
+    <div class="chips" role="group" aria-label="Lọc theo miền" id="chips"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <section class="tl-box" aria-label="Dòng thời gian">
+    <div class="tl" id="tl"></div>
+    <div class="tl-note">Trục thời gian được nén ở thời tiền sử để các giai đoạn lịch sử đủ rộng. Thanh nhạt dần ở cuối là nghề vẫn đang được thực hành.</div>
+  </section>
+
+  <div class="main">
+    <figure class="map-box" style="margin:0">
+      <svg id="map" role="img" aria-label="Sơ đồ vị trí di chỉ và làng gốm"></svg>
+      <figcaption class="map-cap">Sơ đồ vị trí, không dùng để đo khoảng cách. Điểm viền đứt là vị trí ước định, cần kiểm lại.</figcaption>
+    </figure>
+    <article class="card" id="card" aria-live="polite"></article>
+  </div>
+  </div>
+
+  <div id="view-book" class="view" hidden>
+    <div class="book">
+      <aside class="toc-box" id="toc-box">
+        <div class="drawer-head"><span class="label">Mục lục và tìm kiếm</span><button type="button" id="toc-close">Đóng</button></div>
+        <label class="search"><span class="label">Tìm trong sách</span>
+          <input type="search" id="q" placeholder="Ví dụ: men ngọc, Xóm Rền, IMG-16.01" autocomplete="off"></label>
+        <div id="results" hidden></div>
+        <div><a class="label" href="#sach" style="text-decoration:none">Mục lục ↗ cấu trúc sách</a><nav id="toc" aria-label="Mục lục sách"></nav></div>
+      </aside>
+      <div class="rcol">
+        <div class="mbar"><button type="button" id="toc-open">☰ Mục lục</button><span id="mbar-t"></span></div>
+        <article class="reader" id="reader" aria-live="polite">
+          <p class="loading">Đang mở sách…</p>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-index" class="view" hidden>
+    <p class="lede"><b>C. Tra cứu.</b> Tìm một từ trong toàn văn, hoặc tra theo chỉ mục. Mỗi mục ghi những chương có nhắc tới, số trong ngoặc là số lần nhắc; bấm vào chương để mở đúng chỗ.</p>
+    <div class="ix-search">
+      <label class="search"><span class="label">Tìm trong toàn văn</span>
+        <input type="search" id="q2" placeholder="Ví dụ: hoa nâu, Vườn Chuối, con kê, IMG-9.03" autocomplete="off"></label>
+      <div id="results2" hidden></div>
+    </div>
+    <div class="ix-tools">
+      <div class="chips" id="ix-groups" role="group" aria-label="Nhóm chỉ mục"></div>
+      <label class="search ix-filter"><span class="label">Lọc chỉ mục</span><input type="search" id="ix-f" placeholder="Gõ vài chữ để lọc" autocomplete="off"></label>
+    </div>
+    <nav class="az" id="ix-az" aria-label="Theo chữ cái"></nav>
+    <div id="ix-list" class="ix-list"><p class="loading">Đang nạp chỉ mục…</p></div>
+  </div>
+
+  <div id="editbar" role="region" aria-label="Thanh sửa nội dung" hidden>
+    <span id="edit-msg">Đang sửa: bấm vào chữ có viền đứt để sửa.</span>
+    <div class="eb-actions">
+      <button type="button" id="edit-reset" class="eb-ghost">Khôi phục bản gốc trang này</button>
+      <button type="button" id="edit-cancel" class="eb-ghost">Hủy</button>
+      <button type="button" id="edit-save" class="eb-main">Lưu thay đổi</button>
+    </div>
+  </div>
+  <footer><div class="credit-line"><span class="eyebrow">Người thực hiện</span><b>Ngô Anh Tuấn</b><span>Tài liệu này được biên soạn nhằm mục đích tự nghiên cứu.</span></div>Phần “Đọc sách” là toàn văn file “Gốm cổ Việt Nam - đầy đủ.docx”; bản đồ tóm lược từ cùng bản thảo. Niên đại các văn hóa tiền sử tính theo năm cách ngày nay như trong bản thảo, quy đổi gần đúng sang trục năm để vẽ. Ảnh lấy từ file bản thảo, dùng làm tư liệu tham khảo khi chụp lại; nguồn ghi dưới từng ảnh. Bản nháp, cần tác giả rà lại.</footer>
+</div>
+
+<script src="du-lieu.js"></script>
+<script>
+(()=>{const real=window.fetch?window.fetch.bind(window):null;
+window.fetch=(u,...a)=>{const k=String(u);if(window.OFFLINE&&k in window.OFFLINE){const t=window.OFFLINE[k];return Promise.resolve({ok:true,status:200,text:()=>Promise.resolve(t),json:()=>Promise.resolve(JSON.parse(t))})}return real?real(u,...a):Promise.reject(new Error("offline"))}})();
+</script>
+<script>
+/* ===== SỬA NỘI DUNG (lưu vào kho dữ liệu của app, bộ sưu tập "sua") ===== */
+var DB=null,EDITS={},editing=false,appliedJSON="{}",ORIG=new Map(),editObs=null;
+function sanitize(html){
+  const d=new DOMParser().parseFromString("<div>"+html+"</div>","text/html");
+  d.querySelectorAll("script,style,iframe,object,embed,link,meta,form,input,button,textarea,select").forEach(n=>n.remove());
+  d.querySelectorAll("*").forEach(n=>{[...n.attributes].forEach(a=>{const k=a.name.toLowerCase();
+    if(k.startsWith("on")||k==="contenteditable"||k==="data-ek")n.removeAttribute(a.name);
+    else if((k==="href"||k==="src")&&!/^(https:\/\/|#|anh\/)/i.test(a.value.trim()))n.removeAttribute(a.name)})});
+  d.querySelectorAll("mark").forEach(m=>m.replaceWith(...m.childNodes));
+  return d.body.firstChild?d.body.firstChild.innerHTML:"";
+}
+function ev(doc,f,def){const e=EDITS[doc];return e&&typeof e[f]==="string"?sanitize(e[f]):def}
+function ek(doc,f){return ` data-ek="${doc}|${f}"`}
+function editMsg(t){const m=document.getElementById("edit-msg");if(m)m.textContent=t}
+function armEditable(root){(root||document).querySelectorAll("[data-ek]").forEach(el=>{if(!ORIG.has(el)){ORIG.set(el,el.innerHTML);el.setAttribute("contenteditable","true")}})}
+function setEditing(on){
+  editing=on;document.body.classList.toggle("editing",on);
+  document.getElementById("editbar").hidden=!on;document.getElementById("edit-toggle").setAttribute("aria-pressed",String(on));
+  if(on){ORIG=new Map();armEditable();editMsg("Đang sửa: bấm vào chữ có viền đứt để sửa, xong bấm Lưu thay đổi.");
+    editObs=new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches&&n.matches("[data-ek]"))armEditable(n.parentNode);else armEditable(n)}})});
+    editObs.observe(document.querySelector(".wrap"),{childList:true,subtree:true});resetArm=false}
+  else{if(editObs)editObs.disconnect();document.querySelectorAll("[data-ek][contenteditable]").forEach(el=>el.removeAttribute("contenteditable"));ORIG=new Map()}
+}
+var resetArm=false;
+async function saveEdits(){
+  if(!DB)return;const groups={};let n=0;
+  ORIG.forEach((orig,el)=>{if(!el.isConnected||el.innerHTML===orig)return;const [doc,f]=el.dataset.ek.split("|");(groups[doc]=groups[doc]||{})[f]=sanitize(el.innerHTML);n++});
+  if(!n){editMsg("Chưa có chỗ nào thay đổi.");return}
+  editMsg("Đang lưu…");
+  try{for(const doc of Object.keys(groups)){const data=Object.assign({},EDITS[doc]||{},groups[doc],{t:Date.now()});await DB.doc("sua/"+doc).set(data);EDITS[doc]=data}
+    appliedJSON=JSON.stringify(EDITS);ORIG.forEach((o,el)=>{if(el.isConnected)ORIG.set(el,el.innerHTML)});
+    editMsg(`Đã lưu ${n} chỗ sửa. Mọi người mở app sẽ thấy bản mới.`)}
+  catch(e){editMsg(`Chưa lưu được (${(e&&e.code)||"lỗi"}). Kiểm tra mạng rồi bấm Lưu lại.`)}
+}
+function cancelEdits(){ORIG.forEach((orig,el)=>{if(el.isConnected)el.innerHTML=orig});setEditing(false)}
+async function resetPage(){
+  const docs=[...new Set([...document.querySelectorAll("[data-ek]")].filter(el=>el.offsetParent!==null||el.closest(".view:not([hidden])")).map(el=>el.dataset.ek.split("|")[0]))].filter(d=>EDITS[d]);
+  if(!docs.length){editMsg("Trang này đang là bản gốc, chưa có sửa đổi nào.");return}
+  if(!resetArm){resetArm=true;document.getElementById("edit-reset").textContent="Bấm lần nữa để xóa sửa đổi";editMsg(`Sẽ xóa ${docs.length} mục đã sửa trên trang này và trở về nội dung gốc của sách.`);return}
+  resetArm=false;document.getElementById("edit-reset").textContent="Khôi phục bản gốc trang này";
+  try{for(const d of docs){await DB.doc("sua/"+d).delete();delete EDITS[d]}appliedJSON=JSON.stringify(EDITS);setEditing(false);rerenderView();editMsg("Đã khôi phục bản gốc.")}
+  catch(e){editMsg(`Chưa khôi phục được (${(e&&e.code)||"lỗi"}).`)}
+}
+function rerenderView(){const y=scrollY;curDoc=null;if(curView==="map")renderCard();else if(curView==="mus"&&museums)renderMuseums();else route();setTimeout(()=>scrollTo(0,y),60)}
+async function initEdit(){
+  try{
+    if(!window.claude||!window.claude.use)return;
+    const db=await window.claude.use("db");if(!db)return;DB=db;
+    let t=setTimeout(()=>{},10000);
+    DB.collection("sua").onSnapshot(snap=>{clearTimeout(t);const n={};snap.docs.forEach(d=>{n[d.id]=d.data()});const j=JSON.stringify(n);
+      if(j!==appliedJSON){EDITS=n;appliedJSON=j;if(!editing)rerenderView()}},()=>clearTimeout(t));
+    const user=await window.claude.use("user");const can=user?await user.canEdit():false;
+    if(can)document.getElementById("edit-toggle").hidden=false;
+  }catch(e){}
+}
+
+const STAGES={
+  1:"Đất nung nặn tay",
+  2:"Đất nung bàn xoay, đỉnh cao trang trí",
+  3:"Lò bầu: gốm sành và gốm men",
+  4:"Men vẽ, hàng xuất khẩu",
+  5:"Làng nghề nhiều vùng"
+};
+const LANES=[{id:"bac",name:"Bắc Bộ & Bắc Trung Bộ"},{id:"trung",name:"Trung Bộ"},{id:"nam",name:"Nam Bộ & Tây Nguyên"}];
+
+const D=[
+{id:"da-but",name:"Đa Bút – Quỳnh Văn",lane:"bac",stage:1,y0:-4500,y1:-2500,era:"Khoảng 6.500 – 4.500 năm trước (thời đại Đá mới)",ch:"Chương 2 (mục 2.1)",
+ summary:"Những dòng gốm sớm ở Thanh Hóa – Ninh Bình và Nghệ An – Hà Tĩnh. Gốm nung lộ thiên ở nhiệt độ thấp, khoảng 500 – 650°C.",
+ xuong:"Đất thô pha cát lớn, đá ong vụn hoặc vỏ nhuyễn thể; thành dày, xương bở.",
+ kythuat:"Nặn tay hoặc dải cuộn, kết hợp bàn dập và hòn kê.",
+ loaihinh:"Đa Bút: nồi đáy tròn. Quỳnh Văn: nồi, bình đáy nhọn cắm xuống cát hoặc kê đá bếp.",
+ hoavan:"Văn đan, văn thừng thô (Đa Bút); văn chải song song hai mặt (Quỳnh Văn).",
+ baotang:"Bảo tàng Lịch sử Quốc gia; Bảo tàng Thanh Hóa.",
+ sites:[["Đa Bút",20.08,105.73],["Quỳnh Văn",19.15,105.65]]},
+{id:"ha-long",name:"Hạ Long",lane:"bac",stage:1,y0:-2500,y1:-1500,era:"Khoảng 4.500 – 3.500 năm trước",ch:"Chương 2 (mục 2.1)",
+ summary:"Bước chuyển quan trọng của gốm ven biển Đông Bắc: gốm xốp có chân đế, manh nha dùng bàn xoay chậm.",
+ xuong:"Gốm xốp pha vỏ sò nghiền mịn.",
+ kythuat:"Nặn tay, bắt đầu dùng bàn xoay chậm.",
+ loaihinh:"Đồ đựng có chân đế.",
+ hoavan:"Đắp gờ sóng, ấn mép vỏ nhuyễn thể.",
+ baotang:"Bảo tàng Quảng Ninh; Bảo tàng Lịch sử Quốc gia.",
+ sites:[["Ba Vũng (Hạ Long)",20.93,107.12]]},
+{id:"phung-nguyen",name:"Phùng Nguyên",lane:"bac",stage:2,y0:-2000,y1:-1500,era:"Khoảng 4.000 – 3.500 năm trước (cuối thiên niên kỷ III – giữa thiên niên kỷ II TCN)",ch:"Phần II · Chương 3 – 6",
+ summary:"Mở đầu thời đại kim loại ở lưu vực sông Hồng và là bản lề của trục 10.000 năm. Gốm mịn và hoa văn khắc vạch đạt đỉnh cao.",
+ xuong:"Hai dòng chất liệu: gốm mịn (đồ đựng, đồ lễ nghi) và gốm thô.",
+ kythuat:"Bàn xoay kết hợp nặn tay; kỹ thuật và độ nung được trình bày ở Chương 4.",
+ loaihinh:"Bình miệng loe cổ thắt, nồi, bát bồng, đồ lễ nghi (Chương 5).",
+ hoavan:"Khắc vạch chữ S, chấm dải; văn thừng, văn chải, văn đan (Chương 6).",
+ baotang:"Bảo tàng Lịch sử Quốc gia; Bảo tàng Hùng Vương (Phú Thọ).",
+ sites:[["Phùng Nguyên",21.27,105.27],["Xóm Rền",21.36,105.33,1]]},
+{id:"dong-dau-go-mun",name:"Đồng Đậu – Gò Mun",lane:"bac",stage:2,y0:-1500,y1:-700,era:"Khoảng 3.500 – 2.700 năm trước",ch:"Phần III · Chương 7",
+ summary:"Hai giai đoạn giữa Phùng Nguyên và Đông Sơn, xác chứng bằng địa tầng chồng xếp ở Đồng Đậu, Thành Dền, Đình Tràng. Kỹ thuật tiến lên, trang trí giản lược dần.",
+ xuong:"Cốt đất được chọn lọc hơn, nung cao hơn.",
+ kythuat:"Bàn xoay nhanh dần, hỏa độ tăng.",
+ loaihinh:"Nồi, bình, bát bồng.",
+ hoavan:"Hoa văn khắc vạch thưa dần so với Phùng Nguyên.",
+ baotang:"Bảo tàng Lịch sử Quốc gia; Bảo tàng Vĩnh Phúc.",
+ sites:[["Đồng Đậu",21.3,105.6],["Gò Mun",21.28,105.42,1]]},
+{id:"dong-son",name:"Đông Sơn",lane:"bac",stage:2,y0:-700,y1:100,era:"Khoảng 2.700 – 2.000 năm trước",ch:"Phần III · Chương 7 – 8",
+ summary:"Đồ đồng thau lên ngôi, gốm chuyển sang phục vụ đời sống thường ngày. Chương 8 đối chiếu đồng đại và vấn đề Bảo vật quốc gia.",
+ xuong:"Đất nung cứng hơn các giai đoạn trước.",
+ kythuat:"Bàn xoay; tối ưu hóa công năng gia dụng.",
+ loaihinh:"Chõ đồ xôi cỡ lớn, vò, nồi.",
+ hoavan:"Trang trí giản lược.",
+ baotang:"Bảo tàng Lịch sử Quốc gia; Bảo tàng Thanh Hóa.",
+ sites:[["Đông Sơn",19.8,105.8]]},
+{id:"sa-huynh",name:"Sa Huỳnh",lane:"trung",stage:2,y0:-1000,y1:0,era:"Khoảng 3.000 – 2.000 năm trước",ch:"Phần IV · Chương 9",
+ summary:"Gốm không chỉ là đồ dùng: chum đất nung cỡ lớn dùng đựng hài cốt, chôn cùng đồ sắt và trang sức.",
+ xuong:"Đất nung; quan sát rõ trên vết vỡ.",
+ kythuat:"Tô màu khoáng: thổ hoàng đỏ tươi và bột chì ánh đen bóng.",
+ loaihinh:"Mộ chum cỡ lớn; đồ gốm mịn đi kèm.",
+ hoavan:"Khắc vạch, in, ấn mép vỏ sò, tô màu.",
+ baotang:"Bảo tàng Lịch sử Quốc gia; Bảo tàng Lịch sử TP.HCM.",
+ sites:[["Sa Huỳnh",14.67,109.05],["An Bang",15.87,108.34]]},
+{id:"dong-nai",name:"Đồng Nai",lane:"nam",stage:2,y0:-1500,y1:0,era:"Khoảng 3.500 – 2.000 năm trước",ch:"Phần IV · Chương 10",
+ summary:"Gốm thời đại kim loại ở Đông Nam Bộ, từ gò cư trú và mộ táng đến các điểm ven sông, cửa biển. Chương 10 đối chiếu với Óc Eo.",
+ xuong:"Đất nung.",
+ kythuat:"Tạo dáng thích nghi môi trường sông nước.",
+ loaihinh:"Bát bồng chân cao, vò vai xuôi, cà ràng (bếp gốm di động), chạc gốm.",
+ hoavan:"Xem hồ sơ hiện vật Chương 10.",
+ baotang:"Bảo tàng Lịch sử TP.HCM; Bảo tàng Đồng Nai.",
+ sites:[["Cù Lao Rùa",11.03,106.83]]},
+{id:"bac-thuoc",name:"Gốm thời Bắc thuộc",lane:"bac",stage:3,y0:-100,y1:1000,era:"Khoảng thế kỷ I TCN – thế kỷ X",ch:"Phần V · Chương 11",
+ summary:"Lò bầu kín nâng nhiệt độ lên ổn định 1.050 – 1.200°C, mở ra gốm sành không thấm nước và gốm tráng men đầu tiên. Ba bối cảnh phát hiện: khu lò, mộ gạch, tầng cư trú.",
+ xuong:"Sành; gốm men tro mỏng ngả xanh vàng; minh khí men chì xanh lục.",
+ kythuat:"Lò bầu; giai đoạn Đại La (thế kỷ VII – X) có bát đĩa, ấm men trắng xám, xanh ngả vàng.",
+ loaihinh:"Vò, bình, đồ minh khí mộ gạch, vật liệu xây dựng.",
+ hoavan:"In văn hình học: ô vuông, xương cá.",
+ baotang:"Bảo tàng Lịch sử Quốc gia; Bảo tàng Cernuschi (Paris).",
+ sites:[["Luy Lâu",21.04,106.04],["Tam Thọ",19.87,105.77],["Đại Lai",21.06,106.24,1],["Dương Xá",21.02,105.96,1]]},
+{id:"oc-eo",name:"Óc Eo – Phù Nam",lane:"nam",stage:3,y0:1,y1:700,era:"Thế kỷ I – VII",ch:"Phần VI · Chương 12",
+ summary:"“Óc Eo” là tên văn hóa khảo cổ, “Phù Nam” là tên trong sử liệu. Gốm gắn với thương mại hàng hải ở đồng bằng sông Cửu Long.",
+ xuong:"Gốm mịn xương sáng màu; gốm sinh hoạt.",
+ kythuat:"Xem đối chiếu quốc tế ở Chương 12.",
+ loaihinh:"Bình có vòi (kendi) dùng trong nghi lễ, bàn xoa, cà ràng.",
+ hoavan:"Xem hồ sơ hiện vật Chương 12.",
+ baotang:"Bảo tàng Lịch sử Quốc gia; Bảo tàng Lịch sử TP.HCM; Bảo tàng An Giang.",
+ sites:[["Óc Eo",10.25,105.15]]},
+{id:"champa",name:"Champa sơ kỳ",lane:"trung",stage:3,y0:100,y1:1000,era:"Những thế kỷ đầu Công nguyên – thế kỷ X",ch:"Phần VII · Chương 13",
+ summary:"Đất nung kiến trúc đền tháp đi song hành với gốm sinh hoạt và nghi lễ; gốm trong tầng cư trú ven biển.",
+ xuong:"Đất nung, gốm mịn.",
+ kythuat:"Đất nung kiến trúc.",
+ loaihinh:"Đầu ngói ống mặt người (Kala), phù điêu, gốm gia dụng.",
+ hoavan:"Mặt người, Kala; phù điêu Trà Kiệu – Mỹ Sơn.",
+ baotang:"Bảo tàng Điêu khắc Chăm Đà Nẵng; Bảo tàng Lịch sử Quốc gia.",
+ sites:[["Trà Kiệu",15.83,108.23],["Bãi Làng (Cù Lao Chàm)",15.95,108.52]]},
+{id:"angkor",name:"Sành men Angkor",lane:"nam",stage:3,y0:850,y1:1300,era:"Khoảng thế kỷ IX – XIII",ch:"Phần XI · Chương 19",status:"Chương chờ soạn",
+ summary:"Lò Angkor nằm ở Campuchia. Ở Việt Nam, chương này tập trung vào hiện vật phát hiện và giao lưu, nhất là ở Nam Bộ và Tây Nguyên.",
+ xuong:"Sành.",kythuat:"Tráng men.",loaihinh:"Chưa soạn.",hoavan:"Chưa soạn.",baotang:"Chưa soạn.",
+ sites:[]},
+{id:"ly-tran",name:"Lý – Trần",lane:"bac",stage:3,y0:1009,y1:1400,era:"Thế kỷ XI – XIV",ch:"Phần VIII · Chương 15",
+ summary:"Một đỉnh cao của gốm Đại Việt. Thời Lý thanh nhã theo mỹ cảm Phật giáo; thời Trần khỏe khoắn, gốm hoa nâu cực thịnh.",
+ xuong:"Men trắng ngà, men ngọc, men nâu; hoa nâu cạo men tô nâu sắt.",
+ kythuat:"Nung xếp chồng, để lại 3 – 5 dấu con kê. Đất nung kiến trúc Hoàng thành Thăng Long.",
+ loaihinh:"Ấm, liễn, bát đĩa, thạp và chậu cỡ lớn, đầu rồng mái (C7-5201).",
+ hoavan:"Khắc chìm hoa sen, hoa cúc dưới men ngọc; hoa nâu vẽ sen, voi, hổ, võ sĩ.",
+ baotang:"Bảo tàng Lịch sử Quốc gia; Hoàng thành Thăng Long; The Met (New York).",
+ sites:[["Thăng Long",21.035,105.84],["Hiệp An",21.03,106.53,1]]},
+{id:"go-sanh",name:"Gò Sành",lane:"trung",stage:3,y0:1300,y1:1500,era:"Thế kỷ XIV – XV",ch:"Phần VII · Chương 13",
+ summary:"Trung tâm lò lớn của Champa ở Bình Định, cùng thời với gốm Lê sơ. Hàng đi xa sang Đông Nam Á hải đảo.",
+ xuong:"Sành cứng.",
+ kythuat:"Men ngọc, men nâu; men chảy, cốt sành dày.",
+ loaihinh:"Âu, bát đĩa, bình hàng xuất khẩu.",
+ hoavan:"Xem hồ sơ hiện vật Chương 13.",
+ baotang:"Bảo tàng Bình Định; Bảo tàng Lịch sử TP.HCM; Bảo tàng Lâm Đồng.",
+ sites:[["Gò Sành",13.92,109.08]]},
+{id:"chu-dau",name:"Chu Đậu – hoa lam",lane:"bac",stage:4,y0:1400,y1:1560,era:"Thế kỷ XV – XVI (Lê sơ)",ch:"Phần IX · Chương 16",
+ summary:"Cốt bán sứ trắng mịn, vẽ bút lông lam coban dưới men, gốm nhiều màu. Gốm vươn ra thị trường quốc tế, có chứng tích tàu cổ Cù Lao Chàm.",
+ xuong:"Bán sứ trắng mịn; đáy bôi son nâu.",
+ kythuat:"Vẽ lam dưới men; men nhiều màu (tam thái).",
+ loaihinh:"Bình, đĩa, chân đèn, hộp phấn, ấm.",
+ hoavan:"Hoa lá, chim muông vẽ bút lông.",
+ baotang:"Bảo tàng Hải Dương; Bảo tàng Lịch sử Quốc gia; Topkapı Saray (bình niên hiệu 1450); Guimet (Paris); Asian Art Museum (San Francisco).",
+ sites:[["Chu Đậu",20.9,106.38],["Mỹ Xá",20.86,106.42,1],["Tàu cổ Cù Lao Chàm",15.9,108.6]]},
+{id:"mac",name:"Gốm thời Mạc",lane:"bac",stage:4,y0:1527,y1:1600,era:"Thế kỷ XVI",ch:"Phần X · Chương 17",
+ summary:"Đồ thờ có minh văn ghi ngày tạo tác, tên thợ và người cúng tiến. Bộ chân đèn và lư hương năm 1590 là mốc chính.",
+ xuong:"Xem Chương 17.",
+ kythuat:"Đắp nổi, tượng nhân.",
+ loaihinh:"Chân đèn, lư hương, đồ thờ.",
+ hoavan:"Minh văn; nhóm Đặng Huyền Thông ở Nam Sách.",
+ baotang:"Bảo tàng Lịch sử Quốc gia; các di tích lưu giữ đồ thờ.",
+ sites:[["Nam Sách",20.97,106.33,1]]},
+{id:"bat-trang",name:"Bát Tràng",lane:"bac",stage:5,y0:1400,y1:2026,live:1,era:"Thế kỷ XV – nay",ch:"Phần X · Chương 18",
+ summary:"Trung tâm gốm lâu đời bên sông Hồng. Chân đèn có tên thợ và bát có dấu xếp nung cho biết quan hệ đặt hàng và cách tổ chức mẻ lò.",
+ xuong:"Sành, gốm men.",
+ kythuat:"Men rạn; dấu xếp nung.",
+ loaihinh:"Đồ gia dụng, đồ thờ.",
+ hoavan:"Minh văn trên đồ thờ.",
+ baotang:"Bảo tàng Lịch sử Quốc gia; di tích tại Bát Tràng.",
+ sites:[["Bát Tràng",21.0,105.91],["Kim Lan",20.98,105.94]]},
+{id:"lang-nghe",name:"Làng nghề ba miền",lane:"bac",stage:5,y0:1600,y1:2026,live:1,era:"Thế kỷ XVII – nay",ch:"Phần XII · Chương 21",
+ summary:"Đối chiếu làng nghề qua nguyên liệu, sản phẩm, kỹ thuật và tổ chức sản xuất. Bắc Bộ: Thổ Hà, Phù Lãng, Hương Canh. Miền Trung: Mỹ Thiện, Phước Tích, Quảng Đức, Thanh Hà.",
+ xuong:"Sành, đất nung.",
+ kythuat:"Khác nhau theo làng.",
+ loaihinh:"Chum vại, đồ gia dụng, gốm mỹ nghệ.",
+ hoavan:"Xem bảng so sánh Chương 21.",
+ baotang:"Đầu mối sưu tập ghi theo từng làng.",
+ sites:[["Thổ Hà",21.2,106.13],["Phù Lãng",21.15,106.27],["Hương Canh",21.28,105.65],["Phước Tích",16.62,107.33],["Thanh Hà",15.88,108.3],["Mỹ Thiện",15.2,108.88,1]]},
+{id:"cham-nay",name:"Gốm Chăm Bàu Trúc, Bình Đức",lane:"trung",stage:5,y0:1700,y1:2026,live:1,era:"Nghề đang được thực hành",ch:"Phần VII · Chương 14",
+ summary:"Một nghề thủ công còn sống. Ảnh và lời kể ghi lại cách người thợ chọn đất, tạo dáng và nung, dùng làm câu hỏi cho khảo cổ học.",
+ xuong:"Đất nung.",
+ kythuat:"Nặn tay quanh đôn, không dùng bàn xoay; nung lộ thiên.",
+ loaihinh:"Nồi, chum, đồ gia dụng.",
+ hoavan:"Xem Chương 14.",
+ baotang:"Ghi theo địa điểm, người thực hành và thời gian quan sát.",
+ sites:[["Bàu Trúc",11.53,108.93],["Bình Đức",11.2,108.4,1]]},
+{id:"khmer-mnong",name:"Đất nung Khmer, M’nông",lane:"nam",stage:5,y0:1800,y1:2026,live:1,era:"Nghề truyền thống, tư liệu điền dã 1998",ch:"Phần XI · Chương 20",
+ summary:"Gốm đất nung của người Khmer Nam Bộ (Phnôm Pi, đối chiếu An Lạc, Đầu Đoi) và người M’nông Rlăm, trong phạm vi các cộng đồng Môn – Khơ me ở Tây Nguyên, Trường Sơn.",
+ xuong:"Đất nung.",
+ kythuat:"Xem Chương 20.",
+ loaihinh:"Đồ gia dụng.",
+ hoavan:"Xem Chương 20.",
+ baotang:"Xem Chương 20.",
+ sites:[["Khmer Nam Bộ",10.35,105.05,1],["M’nông Rlăm (Lắk)",12.38,108.18,1]]},
+{id:"nam-bo",name:"Gốm Nam Bộ",lane:"nam",stage:5,y0:1750,y1:2026,live:1,era:"Thế kỷ XVIII – nay",ch:"Phần XII · Chương 22",
+ summary:"Đọc theo ba địa điểm của hiện vật: nơi làm, nơi dùng, nơi sưu tầm. Hưng Lợi cho hồ sơ lò; Cây Mai đi vào không gian thờ tự; Lái Thiêu, Biên Hòa là đồ gia dụng và gốm mỹ nghệ; Mang Thít là cảnh quan lò gạch theo đường thủy.",
+ xuong:"Sành, gốm men.",
+ kythuat:"Hệ lò khác nhau ở từng nơi.",
+ loaihinh:"Đồ gia dụng, gốm trang trí đình chùa (nghê, tượng), gốm mỹ nghệ.",
+ hoavan:"Xem Chương 22.",
+ baotang:"Bảo tàng Lịch sử TP.HCM; Bảo tàng Bình Dương; Bảo tàng Đồng Nai.",
+ sites:[["Cây Mai",10.755,106.65],["Lái Thiêu",10.9,106.7],["Biên Hòa",10.95,106.82],["Mang Thít",10.18,106.08]]},
+{id:"nguyen",name:"Thời Nguyễn – sứ ký kiểu",lane:"trung",stage:4,y0:1802,y1:1945,era:"1802 – 1945",ch:"Phần XIII · Chương 23",
+ summary:"Cung đình và giới quyền quý dùng nhiều đồ sứ nhập hoặc đặt làm, cùng thời với đồ sành, đất nung của lò trong nước. Mỗi hiện vật cần ghi riêng nơi làm, bên đặt và đường vào sưu tập.",
+ xuong:"Sứ (đồ đặt làm); sành, đất nung (lò trong nước).",
+ kythuat:"Vẽ lam trên sứ theo mẫu đặt.",
+ loaihinh:"Bát đĩa, ấm chén cung đình.",
+ hoavan:"Thơ, minh văn, đề tài theo mẫu đặt.",
+ baotang:"Bảo tàng Cổ vật Cung đình Huế; Bảo tàng Lịch sử Quốc gia.",
+ sites:[["Huế",16.46,107.59]]}
+];
+
+/* Ảnh: chỉ dùng ảnh có giấy phép mở, lấy từ file bản thảo (word/media/imageN). [file, mã IMG, chú thích, nguồn & giấy phép] */
+const IMGS={
+ "phung-nguyen":[["image2","IMG-1.02a","Đồ gốm Phùng Nguyên trong tủ trưng bày Bảo tàng Lịch sử Quốc gia","Gary Lee Todd · Wikimedia Commons · CC0"],["image95","IMG-5.04","Nồi và chân kê trong tủ gốm Phùng Nguyên","Gary Lee Todd · Wikimedia Commons · CC0"]],
+ "sa-huynh":[["image22","IMG-2.06","Chum táng Sa Huỳnh, di chỉ An Bang, Quảng Nam","Daderot · Wikimedia Commons · CC0"],["image218","IMG-9.05","Cốc chân cao khắc vạch, Bảo tàng Văn hóa Sa Huỳnh (Hội An)","Gary Todd · Wikimedia Commons · CC0"]],
+ "dong-nai":[["image224","IMG-10.05","Đèn chân đất nung, di chỉ Giồng Cá Vồ (Cần Giờ). Ảnh đối chiếu vùng","Gary Todd · Wikimedia Commons · CC0"]],
+ "bac-thuoc":[["image230","IMG-11.05","Bình và ấm hình gà, thế kỷ VII – IX (ảnh đối chiếu)","Daderot · Wikimedia Commons · CC0"],["image233","IMG-11.06","Bát sành M.C. 10982, Musée Cernuschi","Paris Musées / Cernuschi · CC0"]],
+ "oc-eo":[["image25","IMG-2.09","Bình có vòi kiểu kendi, văn hóa Óc Eo","Gary Lee Todd · Wikimedia Commons · CC0"],["image237","IMG-12.03","Biến thể bình kendi Óc Eo, Bảo tàng Lịch sử Quốc gia","Gary Todd · Wikimedia Commons · CC0"]],
+ "ly-tran":[["image28","IMG-2.10","Đĩa men ngọc, thế kỷ XI – XIV","Daderot · Wikimedia Commons · CC0"],["image4","IMG-2.11","Chum men ngà hoa nâu sắt, khoảng thế kỷ XIII (2011.42)","The Metropolitan Museum of Art · Public Domain"],["image299","IMG-15.07","Ấm vòi makara, thế kỷ XIII (2021.184)","The Metropolitan Museum of Art · Open Access"]],
+ "chu-dau":[["image5","IMG-2.12","Bình hoa lam từ tàu đắm Hội An – Cù Lao Chàm, khoảng 1450 – 1500 (2018.143)","Asian Art Museum, San Francisco · Public Domain"],["image319","Ch. 16","Đĩa hai con cá chép, thời Lê, thế kỷ XV (F1987.8)","Smithsonian · ảnh Gary Todd · CC0"],["image330","Ch. 16","Lọ hai con vịt, thế kỷ XV (1989.357)","Cleveland Museum of Art · Open Access CC0"]],
+ "bat-trang":[["image363","IMG-18.06","Lọ có nắp (1998.285)","Cleveland Museum of Art · Open Access CC0"],["image362","IMG-18.06","Đèn thờ Bát Tràng tại Musée Guimet","Sailko · Wikimedia Commons · CC BY-SA 3.0"],["image343","IMG-17.03","Cặp chân đèn Bát Tràng ghi Diên Thành 3 (1580), theo công bố","Nguồn [M3] trong bản thảo",1],["image358","Ch. 18","Bình trong nhóm gốm men rạn có minh văn","Nguồn [BT4] trong bản thảo",1]],
+ "lang-nghe":[["image3","IMG-1.02b","Đồ sành làng Thổ Hà, ảnh chụp năm 2009","Bùi Thế Tâm · Wikimedia Commons · CC BY-SA 3.0"],["image388","IMG-21.03","Ấm hình voi Phù Lãng, thế kỷ XVIII – XIX","Bảo tàng Lịch sử Quốc gia [LN6]",1],["image389","IMG-21.03","Sản phẩm gốm Hương Canh","Ảnh Hoàng Hùng / TTXVN [LN29]",1],["image393","IMG-21.04","Gốm Mỹ Thiện","Ảnh Trần Mai [LN22]",1],["image398","Ch. 21","Lò gốm Phước Tích do ông Diên dựng lại","Ảnh Võ Thạnh [LN11]",1]],
+ "nguyen":[["image6","IMG-2.15","Sứ dùng trong cung đình Huế, thế kỷ XIX – đầu XX, làm tại Trung Quốc","Daderot · Wikimedia Commons · CC0"],["image425","IMG-23.01","Bộ trà kiểu Huế vẽ tích Bá Nha – Tử Kỳ, theo công bố","Nguồn [N2] trong bản thảo",1],["image427","IMG-23.02","Đáy tô ghi “Minh Mạng niên chế”, sưu tập Jochen May","Nguồn [N4] trong bản thảo",1]],
+ "dong-dau-go-mun":[["image150","IMG-7.02","Miệng gốm Gò Mun, di chỉ Vườn Chuối","Bảo tàng Lịch sử Quốc gia",1],["image55","N14.01","Hố khai quật di tích Đồng Đậu, năm 1969","Tư liệu N14 trong bản thảo",1]],
+ "dong-son":[["image194","IMG-8.04","Chõ gốm Đông Tiến, bảo vật quốc gia","Tư liệu N31 (Chốn Thiêng)",1],["image177","IMG-7.02d","Gốm Đường Cồ, di chỉ Đình Tràng (Đông Anh, Hà Nội)","Ảnh Lương Thị Hà",1]],
+ "go-sanh":[["image29","IMG-13.04","Âu Gò Sành, mộ táng Đại Làng, bảo tàng ghi thế kỷ XV – XVI. Cao 7,9 cm","Bảo tàng Lâm Đồng [CH4]",1]],
+ "cham-nay":[["image258","IMG-14.02","Nghệ nhân Ưu tú Đơn Thị Hiệu tạo hình, Bình Đức","Ảnh Ngọc Lân [NG7]",1],["image265","IMG-14.04","Toàn cảnh buổi nung ngoài trời, xã Phan Hiệp","Nguồn [NG7] trong bản thảo",1],["image269","IMG-14.07","Sản phẩm gốm Bàu Trúc","Nguồn [NG11] trong bản thảo",1]],
+ "mac":[["image340","IMG-17.01","Chân đèn và lư hương Hưng Trị 3 (1590)","Hồ sơ Bảo tàng tỉnh Nam Định [M1]",1],["image342","IMG-17.02","Chân đèn ghi Hưng Trị 2 (1589), toàn dáng và chi tiết","Nguồn [M3] trong bản thảo",1]],
+ "khmer-mnong":[["image375","IMG-20.03","Người thợ tạo dáng bếp đất nung tại Phnôm Pi","Nguồn [KM6] trong bản thảo",1],["image370","Ch. 20","Khâu chuẩn bị đất trong nghề gốm M’nông","Ảnh Thu Cúc / VOV4 [KM9]",1]],
+ "nam-bo":[["image410","IMG-22.02","Chóp mái Hội quán Tuệ Thành, Chợ Lớn; hệ tượng do lò Bửu Nguyên làm năm 1908","Ảnh Lam Phong [NB8]",1],["image416","IMG-22.08","Âu gốm Lái Thiêu tại Bảo tàng tỉnh Lâm Đồng","Bảo tàng Lâm Đồng [NB11]",1],["image420","IMG-22.03","Gốm Biên Hòa tại triển lãm, kỹ thuật khắc chìm và phối men","Ảnh Thiên Vương [NB5]",1],["image423","IMG-22.04","Các lò ven đường thủy ở Mang Thít","Nguồn [NB7] trong bản thảo",1]]
+};
+
+/* Ảnh tham khảo bổ sung từ bản thảo, để tác giả đối chiếu khi chụp lại */
+/* Link gốc của ảnh, lấy từ chú thích trong bản thảo */
+const LINKGOC={"image2":"https://commons.wikimedia.org/wiki/File:Phung_Nguyen_Culture_Pottery.jpg","image3":"https://commons.wikimedia.org/wiki/File:ThoHa_Gom2.JPG","image4":"https://www.metmuseum.org/art/collection/search/75915","image5":"https://artsandculture.google.com/asset/vase-from-the-hoi-an-shipwreck/iwGmN0UcYyOH-A","image6":"https://commons.wikimedia.org/wiki/File:Cups_and_storage_jar_for_royal_domestic_use_in_Hue,_made_in_China,_Nguyen_dynasty,_19th_to_early_20th_century,_blue_and_white_glazed_ceramic_-_National_Museum_of_Vietnamese_History_-_Hanoi,_Vietnam_-_DSC05634.JPG","image9":"https://baotanglichsu.vn/vi/Articles/3099/68716/ky-thuat-tao-hoa-van-tren-djo-gom-van-hoa-phung-nguyen.html","image17":"https://baotanglichsu.vn/DataFiles/asset/upload/data_hung_/thong_bao_khoa_hoc/so_2_nam_2015/Truong_Dac_Chien_-_Nhung_dac_trung_co_ban_cua....pdf","image19":"https://baotanglichsuquocgia.vn/DataFiles/2025/12/News/Tieng%20Viet/25.12.2025/Thong%20bao%20Khoa%20hoc%20nam%202025/002.pdf","image21":"https://baotanglichsu.vn/DataFiles/asset/upload/hien-vat-va-tu-lieu/gom-day-nhon.jpg","image22":"https://commons.wikimedia.org/wiki/File:Burial_jar,_Sa_Huynh_culture,_An_Bang_site,_Quang_Nam_province,_c._2500-2000_years_before_present_-_National_Museum_of_Vietnamese_History_-_Hanoi,_Vietnam_-_DSC05476.JPG","image24":"https://baotanglichsuquocgia.vn/vi/Articles/3127/61882/djo-gom-co-tim-thay-o-song-djong-nai.html","image25":"https://commons.wikimedia.org/wiki/File:Oc_Eo_Culture_Pottery_01.jpg","image28":"https://commons.wikimedia.org/wiki/File:Dish_for_domestic_use,_Ly-Tran_dynasty,_11th-14th_century_AD,_celadon_glazed_ceramic_-_National_Museum_of_Vietnamese_History_-_Hanoi,_Vietnam_-_DSC05519.JPG","image29":"https://tmso.baotanglamdong.com.vn/bo-suu-tap/hien-vat/khao-co/au-go-sanh/","image30":"https://tmso.baotanglamdong.com.vn/bo-suu-tap/hien-vat/khao-co/au-go-sanh/","image31":"https://baotanglichsu.vn/vi/Articles/3101/19995/chan-djen-gom-men-lam-xam-co-minh-van-cua-djang-huyen-thong.html","image32":"https://baotanglichsu.vn/vi/Articles/3101/19995/chan-djen-gom-men-lam-xam-co-minh-van-cua-djang-huyen-thong.html","image55":"https://baotanglichsu.vn/DataFiles/Uploaded/image/data%20Hung/thang%206%20nam%202014/di%20chi%20dong%20dau/1.jpg","image59":"https://baotanglichsu.vn/DataFiles/Uploaded/image/data%20Hung/thang%206%20nam%202014/di%20chi%20dong%20dau/5.jpg","image67":"https://baotanglichsu.vn/VI/Articles/3101/72714/lang-thu-linh-va-ngoi-mo-cua-thu-linh-thoi-hung-vuong.html","image77":"https://mythuatms.com/hoc-ve-nghe-thuat-gom-phung-nguyen-d1770.html","image79":"https://commons.wikimedia.org/wiki/File:Phung_Nguyen_Culture_Pottery.jpg","image83":"https://mythuatms.com/hoc-ve-nghe-thuat-gom-phung-nguyen-d1770.html","image95":"https://commons.wikimedia.org/wiki/File:Phung_Nguyen_Culture_Tripod_Pottery_Pot.jpg","image100":"https://www.trithucthoidaiso.vn/tri-thuc-so/trien-lam-%E2%80%9Cbau-vat-tu-coi-nguon%E2%80%9D-co-vat-nghin-nam-ke-chuyen-nguoi-viet-xua-192752.html","image150":"https://baotanglichsu.vn/vi/Articles/3101/69617/nhung-net-co-ban-ve-loai-hinh-gom-trong-van-hoa-phung-nguyen.html","image151":"https://baotanglichsu.vn/vi/Articles/3099/71151/phuc-hop-vuon-chuoi-qua-nhung-ket-qua-khai-quat-phan-2-va-het.html","image152":"https://baotanglichsu.vn/DataFiles/2023/01/News/Tieng%20Viet/4.1.2023/Thong%20bao%20KH%20so%201%20nam%202022/001.pdf","image177":"https://baotanglichsu.vn/DataFiles/Uploaded/image/data%20Hung/thang%205%20n%C4%83m%202014/gom%20duong%20co/1.jpg","image178":"https://baotanglichsu.vn/DataFiles/Uploaded/image/data%20Hung/thang%205%20n%C4%83m%202014/gom%20duong%20co/2.jpg","image187":"https://www.trithucthoidaiso.vn/tri-thuc-so/trien-lam-%E2%80%9Cbau-vat-tu-coi-nguon%E2%80%9D-co-vat-nghin-nam-ke-chuyen-nguoi-viet-xua-192752.html","image194":"https://chonthieng.com/data/uploads/2026/09/Cho-gom-Dong-Tien.webp","image211":"https://commons.wikimedia.org/wiki/File%3ASa_Huynh_Pottery_%2815425373561%29.jpg","image212":"https://commons.wikimedia.org/wiki/File%3ACooking_pot_with_impressed_decoration_and_black_color%2C_Sa_Huyn_culture_-_National_Museum_of_Vietnamese_History_-_Hanoi%2C_Vietnam_-_DSC05480.JPG","image213":"https://commons.wikimedia.org/wiki/File%3ASa_Huynh_Pottery_Burial_Jar_%2815241981398%29.jpg","image214":"https://commons.wikimedia.org/wiki/File%3ASa_Huynh_Pottery_Burial_Jar_%2815241803209%29.jpg","image215":"https://commons.wikimedia.org/wiki/File%3ASa_Huynh_Pottery_Burial_Jar_%2815428566375%29.jpg","image218":"https://commons.wikimedia.org/wiki/File%3ASa_Huynh_Pottery_%2815428145092%29.jpg","image219":"https://commons.wikimedia.org/wiki/File%3AOil_lamps_%28colored%29%2C_Sa_Huynh_culture_-_National_Museum_of_Vietnamese_History_-_Hanoi%2C_Vietnam_-_DSC05477.JPG","image224":"https://commons.wikimedia.org/wiki/File%3AEarthenware_lampstand_%289980549133%29.jpg","image225":"https://commons.wikimedia.org/wiki/File%3AEarthenware_dish_%289980441354%29.jpg","image227":"https://baotanglichsu.vn/DataFiles/2021/11/News/Tieng%20Viet/18.11.2021/Gom%20Viet%20Nam%20-%20Mot%20truyen%20thong%20rieng%20biet/3.jpg","image228":"https://baotanglichsu.vn/DataFiles/2021/11/News/Tieng%20Viet/18.11.2021/Gom%20Viet%20Nam%20-%20Mot%20truyen%20thong%20rieng%20biet/1.jpg","image229":"https://baotanglichsu.vn/DataFiles/2021/11/News/Tieng%20Viet/18.11.2021/Gom%20Viet%20Nam%20-%20Mot%20truyen%20thong%20rieng%20biet/2.jpg","image230":"https://commons.wikimedia.org/wiki/File%3AChicken_shaped_pot_and_ewer_for_domestic_use%2C_7th-9th_century_AD%2C_ceramic_-_National_Museum_of_Vietnamese_History_-_Hanoi%2C_Vietnam_-_DSC05545.JPG","image231":"https://commons.wikimedia.org/wiki/File%3AChicken_shaped_pot_for_domestic_use%2C_7th-9th_century_AD%2C_ceramic_-_National_Museum_of_Vietnamese_History_-_Hanoi%2C_Vietnam_-_DSC05546.JPG","image234":"https://baotanglichsu.vn/DataFiles/Uploaded/image/ban-xoa-gom.gif","image236":"https://commons.wikimedia.org/wiki/File%3AOc_Eo_Culture_Pottery_01.jpg","image237":"https://commons.wikimedia.org/wiki/File%3AOc_Eo_Culture_Pottery_02.jpg","image238":"https://commons.wikimedia.org/wiki/File%3AOc_Eo_Culture_Pottery_03.jpg","image239":"https://commons.wikimedia.org/wiki/File%3ATerracotta_brucks.JPG","image240":"https://commons.wikimedia.org/wiki/File%3AOc_Eo_Culture_Pottery_Beast.jpg","image242":"https://baotanglichsu.vn/DataFiles/Uploaded/image/gom-van-hoa-oc-eo.gif","image257":"https://imagevietnam.vnanet.vn//MediaUpload/Org/2023/06/27/htv-nung-gom-lo-thien-17.jpg","image258":"https://imagevietnam.vnanet.vn//MediaUpload/Org/2023/06/27/htv-nung-gom-lo-thien-16.jpg","image259":"https://cdn.nhandan.vn/images/HvOYxOL7S_B5gKLe14Wz730dQOMJutpSQ8MAtgr9uhXY-urvPTtrcgkTftt5vt9mgqPsRe44iO80MBn4t4CZdQ/gom-cham-3-4715.jpg.avif","image261":"https://imagevietnam.vnanet.vn//MediaUpload/Org/2023/06/27/htv-nung-gom-lo-thien-18.jpg","image265":"https://imagevietnam.vnanet.vn//MediaUpload/Org/2023/06/27/htv-nung-gom-lo-thien-11.jpg","image266":"https://imagevietnam.vnanet.vn//MediaUpload/Org/2023/06/27/htv-nung-gom-lo-thien-10-1-.jpg","image269":"https://media.vietnamplus.vn/images/MQOVMOXgxenuw7mg3g98lLt31tBwTC8LA7SomPj0i9rKd9xXlIhPf9yEnVgp6EqBT577DIlyJl9J2PhhZIZ5kg/3011gom1.jpg.avif","image301":"https://commons.wikimedia.org/wiki/File:Ewer,_Tran_Dynasty,_Red_River_Delta,_Vietnam,_13-14th_Century_(10433586493).jpg","image305":"https://vnexpress.net/phat-hien-lo-gom-phuc-vu-cho-hoang-thanh-thang-long-3135240.html","image306":"https://baotanglichsu.vn/DataFiles/asset/upload/bao-vat-quoc-gia/2_9.jpg","image318":"https://www.metmuseum.org/art/collection/search/828460","image319":"https://commons.wikimedia.org/wiki/File:Dish_with_2_Carp,_Later_Le_Dynasty,_Red_River_Delta,_Vietnam,_15th_Century_(10433435346).jpg","image326":"https://commons.wikimedia.org/wiki/File:Vietnam_del_nord,_versatoio_a_forma_di_elefante_di_tipo_kendi,_xvi_sec.JPG","image330":"https://clevelandart.org/art/1989.357","image332":"https://clevelandart.org/art/1989.359","image351":"https://baotanglichsuquocgia.vn/vi/Articles/3101/62107/ghi-chu-ve-nhung-chan-djen-gom-bat-trang-co-minh-van.html","image352":"https://baotanglichsu.vn/DataFiles/2021/11/News/Tieng%20Viet/18.11.2021/Gom%20Viet%20Nam%20-%20Mot%20truyen%20thong%20rieng%20biet/13.jpg","image354":"https://baotanglichsuquocgia.vn/vi/Articles/3096/73977/gom-co-bat-trang-trung-bay-tai-bao-tang-lich-su-quoc-gia.html","image368":"https://www.metmuseum.org/art/collection/search/37437","image369":"https://collections.lacma.org/object/33578","image370":"https://vov4.vov.vn/tri-thuc-ban-dia/ky-thuat-lam-gom-cua-nguoi-mnong-419128.vov4","image371":"https://vov4.vov.vn/tri-thuc-ban-dia/ky-thuat-lam-gom-cua-nguoi-mnong-419128.vov4","image374":"https://vov4.vov.vn/tri-thuc-ban-dia/ky-thuat-lam-gom-cua-nguoi-mnong-419128.vov4","image377":"https://baoangiang.com.vn/doc-dao-gom-khmer-a386384.html","image378":"https://baoangiang.com.vn/doc-dao-gom-khmer-a386384.html","image379":"https://www.iseas.edu.sg/wp-content/uploads/2015/07/cort_lefferts_2000_khmer_earthenware.pdf","image384":"https://baotanglichsu.vn/vi/Articles/3101/15530/lang-gom-tho-ha-mot-thoi-vang-bong.html","image386":"https://baotanglichsu.vn/vi/Articles/1555/35718/suu-tap-gom-phu-lang-bac-ninh-va-tho-ha-bac-giang-the-ky-17-18.html","image388":"https://baotanglichsu.vn/vi/Articles/3101/18578/gom-phu-lang-djac-sac-gom-sanh-co.html","image389":"https://imgchinhsachcuocsong.vnanet.vn/MediaUpload/Org/2026/07/18/084011-nghe-nhan-giang-thi-nhan-huong-dan-cac-em-nho-va-khach-tham-quan-thuc-hanh-tao-hinh-san-pham-gom-anh-hoang-hung-ttxvn.jpg","image393":"https://images2.thanhnien.vn/thumb_w/640/528068263637045248/2025/7/8/ong-dang-van-trinh-ngam-nghia-nhung-san-pham-do-minh-lam-raanh-nguyen-trang-1751988296501901776514.jpg","image397":"https://vnexpress.net/lang-lam-noi-dat-cho-vua-nguyen-4037629.html","image398":"https://vnexpress.net/lang-lam-noi-dat-cho-vua-nguyen-4037629.html","image400":"https://phuyen.baodaklak.vn/file/ff8080818bb03877018bb2dc71b615ba/062025/hai_hien_vat_20250604045525.jpg","image402":"https://hoianheritage.net/vi/trao-doi-chuyen-nganh/chuyen-de-nghien-cuu-trao-doi/lang-nghe-gom-thanh-ha-hoi-an-net-dac-trung-tu-mot-lang-nghe-gom-truyen-thong-o-mien-trung-996.html","image404":"https://baotanglichsuquocgia.vn/vi/Articles/3101/69624/xom-lo-gom-sai-gon-xua.html","image410":"https://thanhnien.vn/tham-cho-lon-nho-tieu-tuong-cay-mai-185250621183223914.htm","image412":"https://images2.thanhnien.vn/thumb_w/640/528068263637045248/2026/11/30/tnw-gom-sai-gon-6-17960306869302117099305.jpg","image416":"https://baotanglamdong.com.vn/artifacts/chiec-au-gom-lai-thieu","image417":"https://tuoitre.vn/ve-lai-thieu-xem-gom-nam-bo-20221122125031282.htm","image420":"https://nhandan.vn/anh-trien-lam-gom-bien-hoa-xua-va-nay-post847617.html","image421":"https://images2.thanhnien.vn/thumb_w/640/528068263637045248/2026/11/30/tnw-gom-sai-gon-3-17960306890831768190568.jpg","image423":"https://petrotimes.vn/chum-anh-tu-lang-gach-gom-den-khong-gian-di-san-o-vinh-long-743280.html","image424":"https://petrotimes.vn/chum-anh-tu-lang-gach-gom-den-khong-gian-di-san-o-vinh-long-743280.html","image435":"https://baotanglichsu.vn/DataFiles/asset/upload/thang_10_nam_2017/do_su_ky_kieu_thoi_nguyen_o_nuoc_ngoai/1.jpg","image438":"https://baotanglichsu.vn/DataFiles/asset/upload/thang_10_nam_2017/do_su_ky_kieu_thoi_nguyen_o_nuoc_ngoai/4.jpg","image439":"https://baotanglichsu.vn/DataFiles/asset/upload/thang_10_nam_2017/do_su_ky_kieu_thoi_nguyen_o_nuoc_ngoai/5.jpg"};
+const MORE={
+ "da-but":[["image17","N49","Bản vẽ dáng đồ gốm Đa Bút, có thước","Trương Đắc Chiến dẫn Bùi Vinh (1987)"],["image21","N27.14","Gốm đáy nhọn (Quỳnh Văn)","Bảo tàng Lịch sử Quốc gia"]],
+ "ha-long":[["image19","N50","Các mảnh gốm Ba Vũng, văn hóa Hạ Long","Ảnh Trình Năng Chung · Thông báo Khoa học 2025"]],
+ "phung-nguyen":[["image79","Ch. 5","Hiện vật chân cao trong tủ gốm Phùng Nguyên","Gary Todd · Wikimedia Commons"],["image100","N47.06","Bình tạo hình bò, văn hóa Phùng Nguyên","Tri thức & Thời đại"],["image83","N54","Thố Xóm Rền và bản vẽ hoa văn","Bảo tàng Lịch sử Quốc gia"],["image77","N53","Nồi gốm có nét khắc hình học","Bảo tàng Lịch sử Quốc gia"],["image67","N62","Đồ gốm chân đế, tư liệu Xóm Rền","Bảo tàng Lịch sử Quốc gia"],["image9","Ch. 1","Mảnh gốm Phùng Nguyên có dải khắc và chấm, có thước","Bảo tàng Lịch sử Quốc gia"]],
+ "dong-dau-go-mun":[["image151","Ch. 7","Gốm giai đoạn Đồng Đậu, Vườn Chuối","Bảo tàng Lịch sử Quốc gia"],["image152","Ch. 7","Đồ gốm phát hiện tại Đồng Đậu năm 1965","Bảo tàng Lịch sử Quốc gia"],["image59","N14.05","Hiện vật gốm phát hiện tại Đồng Đậu năm 1999","Tư liệu N14"],["image61","N59","Mặt cắt hố khai quật Đồng Đậu 2012 – 2013","Thông báo Khoa học, Bảo tàng Lịch sử Quốc gia"]],
+ "dong-son":[["image178","N13.02","Gốm Đường Cồ trong mộ Đông Sơn, di chỉ Dương Xá (Gia Lâm)","Tư liệu N13"],["image187","Ch. 8","Chõ gốm Đông Sơn, góc cao tại triển lãm","Tri thức & Thời đại"]],
+ "sa-huynh":[["image213","IMG-9.03","Chum mộ dạng trụ","Bảo tàng Văn hóa Sa Huỳnh · Gary Todd"],["image214","IMG-9.03","Chum mộ dạng trứng","Bảo tàng Văn hóa Sa Huỳnh · Gary Todd"],["image215","IMG-9.03","Chum có nắp vòm","Bảo tàng Văn hóa Sa Huỳnh · Gary Todd"],["image211","IMG-9.04","Mảnh gốm trưng bày, có mảnh màu đỏ cam","Bảo tàng Văn hóa Sa Huỳnh · Gary Todd"],["image212","IMG-9.04","Nồi nấu có hoa văn in và màu đen","Bảo tàng Lịch sử Quốc gia · Daderot"],["image219","IMG-9.05","Nhóm đèn gốm tô màu","Bảo tàng Lịch sử Quốc gia · Daderot"]],
+ "dong-nai":[["image225","IMG-10.05","Đĩa đất nung, di chỉ Giồng Cá Vồ","Bảo tàng Lịch sử TP.HCM · Gary Todd"],["image226","IMG-10.03","Cà ràng minh khí, di tích tiền sử Nam Bộ","Bảo tàng Lịch sử Quốc gia [DN6]"],["image24","IMG-2.07","Bát bồng trong di tích Cù Lao Rùa","Bảo tàng Lịch sử Quốc gia"]],
+ "bac-thuoc":[["image231","IMG-11.05","Bình hình gà, thế kỷ VII – IX","Bảo tàng Lịch sử Quốc gia · Daderot"],["image228","IMG-11.04","Mô hình nhà, thế kỷ I – III","Bảo tàng Lịch sử Quốc gia [BT4]"],["image229","IMG-11.04","Bình hình thú (hổ tử), thế kỷ I – III","Bảo tàng Lịch sử Quốc gia [BT4]"],["image227","IMG-11.03","Vò gốm thế kỷ V – VI","Bảo tàng Lịch sử Quốc gia [BT4]"],["image232","IMG-11.06","Chậu đất nung M.C. 11299","Musée Cernuschi"]],
+ "oc-eo":[["image236","IMG-12.03","Bình kendi (01)","Bảo tàng Lịch sử Quốc gia · Gary Todd"],["image238","IMG-12.03","Bình kendi (03)","Bảo tàng Lịch sử Quốc gia · Gary Todd"],["image234","IMG-12.04","Bàn xoa gốm","Bảo tàng Lịch sử Quốc gia [OE3]"],["image240","IMG-12.05","Tấm đất nung hình mặt thú","Gary Todd"],["image239","IMG-12.05","Gạch đất nung","Khương Việt Hà"],["image242","N12.01","Bản vẽ đồ gốm văn hóa Óc Eo","Tư liệu N12"]],
+ "angkor":[["image368","IMG-19.06","Lọ vôi đầu và đuôi gà, cuối thế kỷ XI (1984.498.1)","The Metropolitan Museum of Art"],["image369","IMG-19.07","Hũ dáng tê tê (M.73.119.1)","LACMA · Museum Associates"],["image367","IMG-19.02","Bình đồ hai lò B4 và A6 tại Tani","Trích hình 16 trong nguồn"]],
+ "ly-tran":[["image272","IMG-15.02","Liễn và ấm men trắng, thế kỷ XI – XIII","Bảo tàng Lịch sử Quốc gia [LT3]"],["image273","IMG-15.02","Ấm hình vẹt, men trắng, thế kỷ XII – XIII","Bảo tàng Lịch sử Quốc gia [LT3]"],["image275","IMG-15.03","Ấm men ngọc, thế kỷ XIII – XIV","Bảo tàng Lịch sử Quốc gia [LT3]"],["image276","IMG-15.04","Chum gốm hoa nâu Hiệp An, thời Trần","Cục Di sản văn hóa [LT5]"],["image278","IMG-15.06","Đầu rồng thời Trần C7-5201, đất nung, cao 60 cm","Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội [LT10]"],["image301","Ch. 15","Ấm thời Trần, thế kỷ XIII – XIV (F1992.31)","Smithsonian · ảnh Gary Todd"]],
+ "go-sanh":[["image30","IMG-13.04","Âu Gò Sành, góc nhìn vào lòng âu","Bảo tàng Lâm Đồng [CH4]"]],
+ "chu-dau":[["image306","IMG-16.01","Bình hoa lam vẽ thiên nga, tàu cổ Cù Lao Chàm, cao 56,5 cm (bảo vật quốc gia)","Bảo tàng Lịch sử Quốc gia [2]"],["image311","IMG-16.04","Gốm men trắng văn in hình rồng, tàu cổ Cù Lao Chàm","Bảo tàng Lịch sử Quốc gia [3]"],["image309","IMG-16.03","Chén rượu từ tàu đắm Hội An (F2005.6)","Smithsonian, Freer Gallery of Art [6]"],["image318","Ch. 16","Đĩa chim giữa bụi tre, vẽ lam dưới men, đầu thế kỷ XVI","The Metropolitan Museum of Art"],["image326","Ch. 16","Bình rót hình voi kiểu kendi","Musée Guimet"],["image332","Ch. 16","Ấm hình rồng, thế kỷ XV (1989.359)","Cleveland Museum of Art"],["image305","IMG-16.06","Đợt khai quật lần thứ bảy ở Chu Đậu","Theo chú thích VnExpress"]],
+ "mac":[["image31","IMG-2.14","Chân đèn gốm men lam xám của Đặng Huyền Thông","Bảo tàng Lịch sử Quốc gia"],["image32","IMG-2.14","Minh văn trên chân đèn","Bảo tàng Lịch sử Quốc gia"],["image344","IMG-17.03","Đồ thờ trong nhóm Đặng Huyền Thông","Nguồn [M2]"],["image352","N20.13","Lư hương gốm men lam xám, bảo vật quốc gia","Tư liệu N20"]],
+ "bat-trang":[["image354","IMG-18.01","Tư liệu khai quật Kim Lan năm 2003","Bảo tàng Lịch sử Quốc gia [BT1]"],["image356","IMG-18.02","Phần dưới lư hương, nhóm lưu danh gia đình Đỗ Phủ","Bảo tàng Lịch sử Quốc gia [BT3]"],["image359","IMG-18.03","Chân nến đế nghê, men rạn thời Vĩnh Thịnh","Nguồn [BT4]"],["image351","IMG-17.04","Minh văn trên chân đèn Bát Tràng, năm 1584","Nguồn [M3]"]],
+ "lang-nghe":[["image384","IMG-21.03","Sưu tập Phù Lãng và Thổ Hà, thế kỷ XVII – XVIII","Bảo tàng Lịch sử Quốc gia [LN26]"],["image386","IMG-21.03","Gốm sành men da lươn Phù Lãng","Nguồn [LN25]"],["image397","IMG-21.06","Ông Diên với chiếc om của gia đình, Phước Tích","Ảnh Võ Thạnh [LN11]"],["image400","IMG-21.04","Gốm Quảng Đức tại Bảo tàng Phú Yên","Ảnh Tường Quân / TTXVN [LN12]"],["image402","IMG-21.07","Phơi phôi gốm Thanh Hà sau tạo hình","Ảnh Thị Ngà [LN35]"]],
+ "cham-nay":[["image247","IMG-14.03","Nghệ nhân Đàng Thị Trắng dùng vải ẩm hoàn thiện, Bàu Trúc","Ảnh Lê Minh, Báo ảnh Việt Nam [NG3]"],["image257","IMG-14.02","Chuốt bóng phôi, Bình Đức","Nguồn [NG7]"],["image259","IMG-14.02","Thợ gốm tạo dáng, Bình Đức, 01/12/2022","Nguồn [NG10]"],["image261","IMG-14.04","Xếp gốm theo hàng cho thoáng khí, dẫn nhiệt","Nguồn [NG7]"],["image266","IMG-14.04","Xử lý màu bằng nước chiết trái thị rừng hoặc vỏ cây","Nguồn [NG7]"]],
+ "khmer-mnong":[["image376","IMG-20.03","Dáng bếp có miệng nạp nhiên liệu, Phnôm Pi","Nguồn [KM6]"],["image377","IMG-20.03","Nhóm bếp ở công đoạn phơi, Phnôm Pi","Nguồn [KM6]"],["image378","IMG-20.03","Nồi đất, Phnôm Pi","Nguồn [KM6]"],["image379","IMG-20.04","Bàn đập có hoa văn, bàn đập trơn và vật kê, Đầu Đoi 1998","Cort và Lefferts, hình 22"],["image371","IMG-20.05","Thao tác tạo dáng, nghề gốm M’nông","Ảnh Thu Cúc / VOV4 [KM9]"],["image374","IMG-20.07","Gốm sẫm màu của người M’nông","Ảnh Thu Cúc / VOV4 [KM9]"]],
+ "nam-bo":[["image404","IMG-22.01","Ảnh lịch sử lò gốm Sài Gòn, Xóm Lò Gốm","Nguồn [NB1]"],["image412","IMG-22.05","Tượng Quan Âm và tượng Ông Thọ","Ảnh Quỳnh Trân [LN16]"],["image417","IMG-22.08","Thống men xanh lò Nam Phong","Ảnh L. Điền [NB12]"],["image421","IMG-22.06","Chậu hoa và đôn","Ảnh Quỳnh Trân [LN16]"],["image406","IMG-22.07","Tạo thân bếp đất nung, Phú Định","Nguồn [NB9]"],["image424","IMG-22.04","Cận thân lò gạch ở Mang Thít","Nguồn [NB7]"]],
+ "nguyen":[["image435","N07.01","Dĩa sứ ký kiểu đời Gia Long, sưu tập Jochen May","Tư liệu N07"],["image438","N07.04","Dĩa sứ ký kiểu vẽ tích Sơn Tinh – Thủy Tinh, sưu tập Philippe Truong","Tư liệu N07"],["image439","N07.05","Độc bình hiệu đề Minh Mạng niên chế","Tư liệu N07"],["image429","IMG-23.03","Đĩa trà Mai hạc đề thơ Nôm, đời Tự Đức","Nguồn [N2]"],["image431","IMG-23.04","Bình vôi đặt làm tại Copeland & Garrett năm 1839","Nguồn [N3]"],["image432","IMG-23.05","Bình vôi sứ đặt làm ở Trung Hoa, thế kỷ XIX","Nguồn [N3]"]]
+};
+for(const k in MORE) IMGS[k]=(IMGS[k]||[]).concat(MORE[k]);
+
+const byId=Object.fromEntries(D.map(d=>[d.id,d]));
+const ORDER=[...D].sort((a,b)=>a.y0-b.y0||a.y1-b.y1);
+let region="all", sel=null;
+
+/* thang thời gian nén từng đoạn */
+const BP=[[-4600,0],[-2000,.2],[0,.44],[1000,.62],[1500,.78],[2026,1]];
+function xp(y){for(let i=1;i<BP.length;i++){const[a,pa]=BP[i-1],[b,pb]=BP[i];if(y<=b)return pa+(Math.max(y,a)-a)/(b-a)*(pb-pa)}return 1}
+const TICKS=[[-4500,"4500 TCN"],[-3000,"3000 TCN"],[-2000,"2000 TCN"],[-1000,"1000 TCN"],[0,"Công nguyên"],[500,"500"],[1000,"1000"],[1250,"1250"],[1500,"1500"],[1750,"1750"],[2026,"Nay"]];
+
+function col(s){return `var(--s${s})`}
+
+function buildTimeline(){
+  const tl=document.getElementById("tl");tl.innerHTML="";
+  const inner=document.createElement("div");inner.style.position="relative";
+  LANES.forEach(L=>{
+    const items=ORDER.filter(d=>d.lane===L.id), rows=[];
+    items.forEach(d=>{let r=rows.findIndex(end=>xp(d.y0)>=end+0.004);if(r<0){r=rows.length;rows.push(0)}rows[r]=xp(d.y1)+0.09;d._row=r});
+    const lane=document.createElement("div");lane.className="lane";lane.style.height=(rows.length*32+14)+"px";
+    lane.innerHTML=`<div class="lane-name">${L.name}</div>`;
+    items.forEach(d=>{
+      const b=document.createElement("button");b.className="bar"+(d.live?" live":"");b.dataset.id=d.id;
+      b.style.left=(xp(d.y0)*100)+"%";b.style.width=`max(10px, ${(xp(d.y1)-xp(d.y0))*100}%)`;b.style.top=(8+d._row*32)+"px";b.style.background=col(d.stage);
+      b.textContent=d.name;b.title=d.name+" · "+d.era;b.setAttribute("aria-label",d.name+", "+d.era);
+      b.onclick=()=>select(d.id);lane.appendChild(b)});
+    inner.appendChild(lane)});
+  TICKS.forEach(([y])=>{const g=document.createElement("div");g.className="gridline";g.style.left=(xp(y)*100)+"%";inner.appendChild(g)});
+  tl.appendChild(inner);
+  const ax=document.createElement("div");ax.className="axis";
+  TICKS.forEach(([y,t])=>{const k=document.createElement("div");k.className="tick";k.style.left=(xp(y)*100)+"%";k.textContent=t;ax.appendChild(k)});
+  tl.appendChild(ax);
+}
+
+/* bản đồ sơ đồ: chiếu đơn giản kinh độ/vĩ độ */
+const LON0=101.9,LAT0=23.6,K=38;
+const P=(lat,lon)=>[((lon-LON0)*K).toFixed(1),((LAT0-lat)*K*1.02).toFixed(1)];
+const OUTLINE=[[21.53,107.97],[21.6,107.4],[22.0,106.75],[22.45,106.6],[22.85,106.7],[23.1,105.9],[23.37,105.33],[23.05,104.8],[22.8,104.35],[22.5,103.98],[22.79,103.3],[22.4,102.15],[21.7,102.6],[21.4,102.85],[20.9,103.3],[20.75,104.0],[20.4,104.6],[19.95,104.25],[19.4,104.05],[18.95,104.6],[18.45,105.2],[18.05,105.55],[17.45,106.15],[16.9,106.55],[16.35,107.15],[15.95,107.35],[15.4,107.55],[14.75,107.55],[14.2,107.4],[13.6,107.6],[12.7,107.55],[12.25,107.35],[11.85,106.75],[11.6,106.35],[11.65,106.0],[11.2,105.85],[11.0,106.15],[10.95,105.35],[10.85,105.0],[10.4,104.47],[10.0,105.08],[9.4,104.85],[8.6,104.75],[9.0,105.3],[9.28,105.75],[9.55,106.25],[9.9,106.6],[10.35,107.08],[10.55,107.6],[10.9,108.1],[11.35,108.95],[11.9,109.2],[12.25,109.22],[12.88,109.45],[13.77,109.25],[14.67,109.08],[15.4,108.82],[16.07,108.25],[16.55,107.65],[17.0,107.1],[17.48,106.62],[18.1,106.45],[18.75,105.75],[19.4,105.85],[19.8,105.95],[20.25,106.4],[20.6,106.7],[20.85,106.8],[21.0,107.2],[21.25,107.6]];
+const W=((114.9-LON0)*K).toFixed(0),H=((LAT0-8.2)*K*1.02).toFixed(0);
+
+function buildMap(){
+  const svg=document.getElementById("map");svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  let h=`<rect x="0" y="0" width="${W}" height="${H}" rx="6" fill="var(--sea)"/>`;
+  h+=`<polygon points="${OUTLINE.map(p=>P(p[0],p[1]).join(",")).join(" ")}" fill="var(--land)" stroke="var(--muted)" stroke-width="1" stroke-linejoin="round"/>`;
+  [["Q.đ. Hoàng Sa",16.5,112.0],["Q.đ. Trường Sa",10.2,114.1]].forEach(([n,la,lo])=>{const[x,y]=P(la,lo);
+    h+=`<g><circle cx="${x}" cy="${y}" r="2.5" fill="var(--muted)"/><circle cx="${+x+7}" cy="${+y+5}" r="2" fill="var(--muted)"/><circle cx="${+x-6}" cy="${+y+7}" r="1.6" fill="var(--muted)"/><text x="${x}" y="${+y-8}" text-anchor="middle" font-size="10.5" font-family="var(--sans)" fill="var(--muted)">${n}</text></g>`});
+  [["Hà Nội",21.03,105.85],["Huế",16.46,107.59],["TP.HCM",10.78,106.7]].forEach(([n,la,lo])=>{const[x,y]=P(la,lo);h+=`<text x="${+x-8}" y="${+y+3}" text-anchor="end" font-size="9.5" font-style="italic" font-family="var(--sans)" fill="var(--muted)">${n}</text>`});
+  h+=`<text x="${P(14.5,110.6)[0]}" y="${P(14.5,110.6)[1]}" font-size="12" font-style="italic" font-family="var(--serif)" fill="var(--muted)">Biển Đông</text>`;
+  D.forEach(d=>d.sites.forEach(([n,la,lo,ap],i)=>{const[x,y]=P(la,lo);
+    const left=lo<106.2&&la<12 || (lo<105.5);
+    h+=`<g class="pin${ap?" approx":""}" data-id="${d.id}" tabindex="0" role="button" aria-label="${n} · ${d.name}"><title>${n} · ${d.name}${ap?" (vị trí ước định)":""}</title><circle cx="${x}" cy="${y}" r="5.5" fill="${col(d.stage)}"/><text x="${left?+x-9:+x+9}" y="${+y+3.5}" text-anchor="${left?"end":"start"}" display="none">${n}</text></g>`}));
+  svg.innerHTML=h;
+  svg.querySelectorAll(".pin").forEach(p=>{p.onclick=()=>select(p.dataset.id);p.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(p.dataset.id)}}});
+}
+
+function buildControls(){
+  const c=document.getElementById("chips");
+  [{id:"all",name:"Cả nước"},...LANES].forEach(L=>{const b=document.createElement("button");b.className="chip";b.textContent=L.name;b.dataset.r=L.id;b.setAttribute("aria-pressed",L.id===region);b.onclick=()=>{region=L.id;refresh()};c.appendChild(b)});
+  document.getElementById("legend").innerHTML=Object.entries(STAGES).map(([k,v])=>`<span><i style="background:${col(k)}"></i>${v}</span>`).join("");
+}
+
+function gallery(d){
+  const L=IMGS[d.id];
+  if(!L) return `<div class="noimg"><span class="label">Khung ảnh tự chụp · cần chụp lại</span><span>Chưa có ảnh nguồn mở cho dòng gốm này. Xem kịch bản chụp ở ${d.ch}.</span></div>`;
+  return `<div class="gal${L.length===1?" one":""}">${L.map(([f,code,cap,src,press])=>`<figure><div class="ph"><img src="anh/${f}.jpg" alt="${cap}" loading="lazy" onerror="this.parentNode.classList.add('err')"></div><figcaption><b>${code}</b> ${cap}${LINKGOC[f]?`<a class="lg" href="${LINKGOC[f]}" target="_blank" rel="noopener">Link gốc ↗</a>`:""}</figcaption></figure>`).join("")}</div>`;
+}
+function row(t,v){return v?`<dt>${t}</dt><dd>${v}</dd>`:""}
+function rowE(t,doc,f,v){return v?`<dt>${t}</dt><dd${ek(doc,f)}>${ev(doc,f,v)}</dd>`:""}
+function renderCard(){
+  const d=byId[sel], card=document.getElementById("card"), dk="dong-"+d.id;
+  const list=ORDER.filter(x=>region==="all"||x.lane===region), i=list.indexOf(d);
+  const prev=list[i-1], next=list[i+1];
+  const sec=(n,t,body)=>`<section class="sec"><h3><span>${n}</span>${t}</h3>${body}</section>`;
+  const nImg=(IMGS[d.id]||[]).length;
+  card.innerHTML=`
+   <div class="meta"><span class="pill stage" style="background:${col(d.stage)}">${STAGES[d.stage]}</span><span class="pill">${d.ch}</span>${d.status?`<span class="pill wait">${d.status}</span>`:""}</div>
+   <div style="display:grid;gap:6px"><h2>${d.name}</h2><p class="summary"${ek(dk,"summary")}>${ev(dk,"summary",d.summary)}</p></div>
+   ${sec(1,"Vị trí và niên đại",`<dl>${rowE("Niên đại",dk,"era",d.era)}${row("Vùng",LANES.find(l=>l.id===d.lane).name)}${row("Di chỉ, nơi làm",d.sites.length?d.sites.map(s=>s[0]+(s[3]?"*":"")).join(", "):"Không có lò trong nước")}</dl>${d.sites.some(s=>s[3])?`<p style="font-size:12.5px;color:var(--muted)">* Vị trí trên bản đồ là ước định.</p>`:""}`)}
+   ${sec(2,"Đặc điểm",`<dl>${rowE("Xương gốm, men",dk,"xuong",d.xuong)}${rowE("Kỹ thuật",dk,"kythuat",d.kythuat)}</dl>`)}
+   ${sec(3,"Loại hình và hoa văn",`<dl>${rowE("Loại hình",dk,"loaihinh",d.loaihinh)}${rowE("Hoa văn",dk,"hoavan",d.hoavan)}</dl>`)}
+   ${sec(4,"Bảo tàng lưu giữ",`<p${ek(dk,"baotang")}>${ev(dk,"baotang",d.baotang)}</p>`)}
+   ${sec(5,`Ảnh tham khảo${nImg?` (${nImg})`:""}`,gallery(d))}
+   ${sec(6,"Đọc thêm",`<div class="links">${DOC[d.id]?`<a href="#doc-${DOC[d.id]}">B · Đọc ${d.ch.replace(/^Phần [IVX]+ · /,"")} →</a>`:""}<a href="#tra-cuu" data-ixq="${d.name.split(/ [–(]/)[0]}">C · Tra “${d.name.split(/ [–(]/)[0]}” trong sách →</a></div>`)}
+   <div class="nav"><button id="prev" ${prev?"":"disabled"}>← ${prev?prev.name:"Đầu trục"}</button><button id="next" ${next?"":"disabled"}>${next?next.name:"Cuối trục"} →</button></div>`;
+  if(prev)document.getElementById("prev").onclick=()=>select(prev.id);
+  if(next)document.getElementById("next").onclick=()=>select(next.id);
+}
+
+function refresh(){
+  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===region));
+  if(region!=="all"&&byId[sel].lane!==region){sel=ORDER.find(d=>d.lane===region).id;setHash()}
+  document.querySelectorAll(".bar").forEach(b=>{const d=byId[b.dataset.id];b.classList.toggle("dim",region!=="all"&&d.lane!==region);b.classList.toggle("sel",d.id===sel)});
+  document.querySelectorAll(".pin").forEach(p=>{const d=byId[p.dataset.id];const on=region==="all"||d.lane===region;p.classList.toggle("off",!on);
+    const s=p.dataset.id===sel;p.querySelector("circle").setAttribute("r",s?7.5:5.5);p.querySelector("text").setAttribute("display",s?"inline":"none");if(s)p.parentNode.appendChild(p)});
+  renderCard();
+}
+let curView="home";
+function setHash(){document.getElementById("tab-map").href="#"+sel;if(curView!=="map")return;try{history.replaceState(null,"","#"+sel)}catch(e){}}
+function select(id){if(!byId[id])return;sel=id;if(region!=="all"&&byId[id].lane!==region)region="all";setHash();refresh()}
+
+/* ===== ĐỌC SÁCH ===== */
+const DOC={"da-but":"s03","ha-long":"s03","phung-nguyen":"s04","dong-dau-go-mun":"s08","dong-son":"s08","sa-huynh":"s10","dong-nai":"s11","bac-thuoc":"s12","oc-eo":"s13","champa":"s14","go-sanh":"s14","cham-nay":"s15","ly-tran":"s16","chu-dau":"s17","mac":"s18","bat-trang":"s19","angkor":"s20","khmer-mnong":"s21","lang-nghe":"s22","nam-bo":"s23","nguyen":"s24"};
+const TITLES={s00:"Trang bìa và thông tin hồ sơ",s01:"Phần mở đầu: Đặt vấn đề, phương pháp luận và quy chuẩn kiểm định tư liệu",
+s02:"Chương 1. Khái niệm, phân loại chất liệu và tiêu chí khảo tả gốm cổ Việt Nam",s03:"Chương 2. Diễn tiến lịch sử 10.000 năm gốm cổ Việt Nam",
+s04:"Chương 3. Tổng quan văn hóa Phùng Nguyên: phát hiện, phân bố, di chỉ, kinh tế – xã hội",s05:"Chương 4. Nguyên liệu, kỹ thuật chế tác và hỏa độ gốm Phùng Nguyên",
+s06:"Chương 5. Loại hình học và hình thái hiện vật gốm Phùng Nguyên",s07:"Chương 6. Hệ thống hoa văn trang trí và công cụ tạo tác",
+s08:"Chương 7. Chuyển biến kỹ thuật – thẩm mỹ qua bốn giai đoạn Tiền Đông Sơn – Đông Sơn",s09:"Chương 8. Đối chiếu đồng đại và vấn đề Bảo vật quốc gia",
+s10:"Chương 9. Gốm văn hóa Sa Huỳnh",s11:"Chương 10. Gốm văn hóa Đồng Nai",s12:"Chương 11. Gốm thời Bắc thuộc và chuyển tiếp thế kỷ X",
+s13:"Chương 12. Gốm văn hóa Óc Eo trong bối cảnh Phù Nam",s14:"Chương 13. Gốm Champa qua tư liệu khảo cổ",s15:"Chương 14. Nghề gốm của người Chăm ở Bàu Trúc và Bình Đức",
+s16:"Chương 15. Men trắng, men ngọc và hoa nâu thời Lý – Trần",s17:"Chương 16. Gốm Chu Đậu và hoa lam thế kỷ XV – XVI",s18:"Chương 17. Gốm thời Mạc: lò gốm, tượng nhân và minh văn thế kỷ XVI",
+s19:"Chương 18. Gốm Bát Tràng: lò gốm, kỹ thuật và thị trường",s20:"Chương 19. Gốm sành tráng men thời Angkor và giao lưu ở Việt Nam",
+s21:"Chương 20. Gốm đất nung truyền thống: Khmer Nam Bộ và các dân tộc Môn – Khơ me",s22:"Chương 21. Gốm làng nghề qua ba miền",
+s23:"Chương 22. Gốm Nam Bộ: từ Xóm Lò Gốm đến Lái Thiêu và Biên Hòa",s24:"Chương 23. Gốm sứ thời Nguyễn: sản xuất trong nước và đồ sứ ký kiểu",
+s25:"Chương 24. Bản đồ bảo tàng, mẫu phiếu khảo tả và hồ sơ hiện vật tiêu biểu",s26:"Phần kết: Tổng kết khoa học và hướng chuyển thể sang Pha 2",
+s27:"Phụ lục A. Bảng chú giải thuật ngữ khảo cổ học và gốm cổ",s28:"Phụ lục B. Danh mục tài liệu tham khảo",s29:"Phụ lục C. Lịch chụp thực địa theo địa điểm và nhóm ảnh",
+s30:"Phụ lục D. Gốm Việt Nam ở nước ngoài: bảo tàng, trang web, tài liệu tra cứu",s36:"Phụ lục E. Ảnh cần chụp lại và ghi chú ảnh",s31:"Tra nhanh 49 mã từng chờ tư liệu",s32:"Bảng tra 89 mã và yêu cầu góc chụp",
+s33:"Nguồn nghiên cứu và điểm cần kiểm chứng",s34:"Đường dẫn chưa có ảnh để chèn",s35:"Chỉ mục nguồn và ghi chú biên tập"};
+const PARTS=[["Mở đầu",["s00","s01"]],["Phần I · Đại cương",["s02","s03"]],["Phần II · Phùng Nguyên",["s04","s05","s06","s07"]],["Phần III · Tiền Đông Sơn – Đông Sơn",["s08","s09"]],["Phần IV · Sa Huỳnh và Đồng Nai",["s10","s11"]],["Phần V · Bắc thuộc",["s12"]],["Phần VI · Óc Eo – Phù Nam",["s13"]],["Phần VII · Gốm Chăm",["s14","s15"]],["Phần VIII · Lý – Trần",["s16"]],["Phần IX · Chu Đậu",["s17"]],["Phần X · Gốm Mạc và Bát Tràng",["s18","s19"]],["Phần XI · Angkor, Khmer Nam Bộ, M’nông",["s20","s21"]],["Phần XII · Làng nghề và Nam Bộ",["s22","s23"]],["Phần XIII · Thời Nguyễn",["s24"]],["Phần XIV · Hồ sơ trưng bày",["s25"]],["Phần kết và phụ lục",["s26","s27","s28","s29","s30","s36"]],["Bảng tra",["s31","s32","s33","s34","s35"]]];
+const ORDERDOC=PARTS.flatMap(p=>p[1]);
+const partOf=id=>PARTS.find(p=>p[1].includes(id))[0];
+let book=null,curDoc=null,index=null;
+const $=id=>document.getElementById(id);
+const fold=s=>Array.from(s,c=>{const f=c.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D");return f.length===1?f:c}).join("").toLowerCase();
+const escH=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const VIEWS={home:"view-home",map:"view-map",book:"view-book",index:"view-index",art:"view-art",mus:"view-mus"};
+const TABS={home:"tab-home",map:"tab-map",book:"tab-book",index:"tab-index",art:"tab-art",mus:"tab-mus"};
+function showView(v){
+  const changed=curView!==v;curView=v;
+  for(const k in VIEWS){$(VIEWS[k]).hidden=k!==v;k===v?$(TABS[k]).setAttribute("aria-current","page"):$(TABS[k]).removeAttribute("aria-current")}
+  closeDrawer();
+  if(changed&&v!=="book")scrollTo(0,0);
+}
+const shortT=id=>TITLES[id].split(/[.:]/)[0];
+function openDrawer(){$("toc-box").classList.add("open")}
+function closeDrawer(){$("toc-box").classList.remove("open")}
+$("toc-open").onclick=openDrawer;$("toc-close").onclick=closeDrawer;
+$("toc").addEventListener("click",e=>{if(e.target.closest("a"))closeDrawer()});
+
+/* B: trang cấu trúc sách */
+async function openOverview(){
+  showView("book");
+  try{await loadBook()}catch(e){$("reader").innerHTML=`<p class="loading">Không mở được mục lục sách (${e.message}).</p>`;return}
+  curDoc=null;markToc(null);$("mbar-t").textContent="Cấu trúc sách";
+  $("reader").innerHTML=`<header class="rh"><div class="label">B · Nội dung chi tiết</div><h1>Cấu trúc cuốn sách</h1><p style="margin:0;color:var(--muted)">14 phần, 24 chương, phần kết, 5 phụ lục và 5 bảng tra. Bấm vào một chương để đọc; trong chương có mục lục con và nút sang chương kế.</p></header>
+   <div class="ov">${PARTS.map(([p,ids])=>`<section class="ovp"><h2>${p}</h2><div class="ovc">${ids.map(id=>{const t=book.byId[id],h2=t.h.filter(h=>h[0]===2);
+     return `<a href="#doc-${id}"><b>${TITLES[id]}</b><small>${h2.length?h2.length+" mục · ":""}khoảng ${Math.max(1,Math.round(t.n/1100))} phút đọc${h2.length?"<br>"+h2.slice(0,3).map(h=>escH(h[2])).join(" · ")+(h2.length>3?" …":""):""}</small></a>`}).join("")}</div></section>`).join("")}</div>`;
+  $("reader").scrollIntoView({block:"start"});
+}
+
+/* C: chỉ mục */
+let ixData=null,ixGroup=0;
+const letterOf=t=>{const c=fold(t.replace(/^[^A-Za-zÀ-ỹĐđ0-9]+/,"")).charAt(0).toUpperCase();return /[A-Z]/.test(c)?c:"#"};
+async function openIndex(){
+  showView("index");
+  if(!ixData){try{ixData=await fetch("sach/chi-muc.json").then(r=>r.json());await loadBook()}catch(e){$("ix-list").innerHTML=`<p class="loading">Không nạp được chỉ mục (${e.message}).</p>`;return}
+    ixData.groups.forEach(g=>g.e.forEach(e=>e.f=fold(e.t)));
+    $("ix-groups").innerHTML=ixData.groups.map((g,i)=>`<button class="chip" data-g="${i}" aria-pressed="${i===ixGroup}">${g.name} (${g.e.length})</button>`).join("");
+    $("ix-groups").onclick=e=>{const b=e.target.closest("button");if(!b)return;ixGroup=+b.dataset.g;$("ix-groups").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderIndex()};
+    $("ix-f").oninput=renderIndex;
+  }
+  renderIndex();
+}
+function renderIndex(){
+  const g=ixData.groups[ixGroup],f=fold($("ix-f").value.trim());
+  const es=g.e.filter(e=>!f||e.f.includes(f)),isImg=g.name.startsWith("Mã ảnh");
+  const keyOf=e=>isImg?"Chương "+e.t.match(/IMG-(\d+)/)[1]:letterOf(e.t);
+  const groups=[];es.forEach(e=>{const k=keyOf(e);let G=groups.find(x=>x.k===k);if(!G)groups.push(G={k,e:[]});G.e.push(e)});
+  $("ix-az").innerHTML=groups.map((G,i)=>`<a href="#tra-cuu" data-jump="ixl-${i}">${isImg?G.k.replace("Chương ",""):G.k}</a>`).join("");
+  $("ix-list").innerHTML=groups.length?groups.map((G,i)=>`<section class="ix-letter"><h3 id="ixl-${i}">${G.k}</h3>${G.e.map(e=>{
+    const hs=Object.entries(e.h).sort((a,b)=>ORDERDOC.indexOf(a[0])-ORDERDOC.indexOf(b[0]));
+    return `<div class="ixe"><div class="t">${escH(e.t)}</div><div class="h">${hs.map(([s,n])=>`<a href="#doc-${s}" data-s="${s}" data-q="${escH(e.q)}" title="${escH(TITLES[s])}">${shortT(s)} (${n})</a>`).join("")}</div>${e.d?`<div class="d">${escH(e.d)}</div>`:""}</div>`}).join("")}</section>`).join(""):`<p class="loading">Không có mục nào khớp “${escH($("ix-f").value)}”.</p>`;
+}
+$("ix-az").addEventListener("click",e=>{const a=e.target.closest("a[data-jump]");if(!a)return;e.preventDefault();$(a.dataset.jump).scrollIntoView({block:"start"})});
+$("ix-list").addEventListener("click",e=>{const a=e.target.closest("a[data-s]");if(!a)return;e.preventDefault();
+  try{history.pushState(null,"","#doc-"+a.dataset.s)}catch(_){}openDoc(a.dataset.s,{term:a.dataset.q})});
+
+/* trang chính */
+/* Hình chìm: ba băng hoa văn tiêu biểu vẽ bằng canvas
+   1. chữ S nối tiếp + chấm dải (Phùng Nguyên)  2. cánh sen (Lý – Trần)  3. sóng nước và văn thừng */
+function makeMotif(){
+  const W=360,H=180,k=2,c=document.createElement("canvas");c.width=W*k;c.height=H*k;
+  const g=c.getContext("2d");if(!g)return null;g.scale(k,k);g.strokeStyle="#efe6d6";g.fillStyle="#efe6d6";g.lineCap="round";g.lineJoin="round";
+  const line=(y)=>{g.lineWidth=1.2;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()};
+  const dots=(y,step)=>{for(let x=step/2;x<W;x+=step){g.beginPath();g.arc(x,y,1.3,0,7);g.fill()}};
+  // băng 1: chữ S nối tiếp giữa hai đường chỉ, viền chấm dải
+  const y1=34;line(y1-22);line(y1+22);dots(y1-27,6);dots(y1+27,6);
+  g.lineWidth=1.8;
+  const u=60,R=11.5,r0=1.5,d=16;
+  for(let i=0;i<W/u;i++){const mx=i*u+u/2,ax=mx-d,A=[];
+    for(let k=0;k<=80;k++){const t=2*Math.PI*k/80,r=r0+(R-r0)*t/(2*Math.PI),th=Math.PI/2+2*Math.PI-t;A.push([ax+r*Math.cos(th),y1+r*Math.sin(th)])}
+    const pts=A.concat(A.map(([x,y])=>[2*mx-x,2*y1-y]).reverse());
+    g.beginPath();pts.forEach(([x,y],j)=>j?g.lineTo(x,y):g.moveTo(x,y));g.stroke()}
+  // băng 2: cánh sen kép
+  const y2=112,ph=34,pw=30;line(y2+2);g.lineWidth=1.5;
+  for(let x=0;x<W;x+=pw){g.beginPath();g.moveTo(x,y2);g.quadraticCurveTo(x+pw*.08,y2-ph*.95,x+pw/2,y2-ph);g.quadraticCurveTo(x+pw*.92,y2-ph*.95,x+pw,y2);g.stroke();
+    g.beginPath();g.moveTo(x+pw*.22,y2);g.quadraticCurveTo(x+pw*.3,y2-ph*.55,x+pw/2,y2-ph*.62);g.quadraticCurveTo(x+pw*.7,y2-ph*.55,x+pw*.78,y2);g.stroke();
+    g.beginPath();g.arc(x+pw/2,y2-ph*.25,1.6,0,7);g.fill()}
+  // băng 3: sóng nước cuộn trên nền văn thừng
+  const y3=150;g.lineWidth=1.4;
+  for(let x=0;x<W;x+=24){g.beginPath();g.arc(x+12,y3,10,Math.PI,2*Math.PI);g.stroke();g.beginPath();g.arc(x+12,y3,5,Math.PI,2*Math.PI);g.stroke()}
+  g.lineWidth=.9;for(let x=-20;x<W;x+=5){g.beginPath();g.moveTo(x,y3+6);g.lineTo(x+16,y3+24);g.stroke()}
+  line(y3+28);
+  try{return c.toDataURL("image/png")}catch(e){return null}
+}
+(()=>{const m=makeMotif();if(m)document.documentElement.style.setProperty("--motif",`url(${m})`)})();
+
+function buildHome(){
+  $("home-d").innerHTML=ARTS.filter(a=>a.g==="bv").map(a=>`<a class="tr" href="#hv-${a.id}"><div class="st"><img src="anh/${a.imgs[a.id==="cho-gom-dong-son"?2:0][0]}.jpg" alt="" loading="lazy"></div><h3>${a.name}</h3><p>${a.line}</p></a>`).join("");
+  const MH=[["btlsqg","Bảo tàng Lịch sử Quốc gia","Hà Nội"],["cung-dinh-hue","Bảo tàng Cổ vật Cung đình Huế","Huế"],["cernuschi","Musée Cernuschi","Paris, Pháp"],["british","British Museum","London, Anh"],["met","The Metropolitan Museum of Art","New York, Mỹ"],["tokyo","Bảo tàng Quốc gia Tokyo","Tokyo, Nhật Bản"]];
+  $("home-e").innerHTML=MH.map(([k,n,c])=>`<a class="mu" href="#bao-tang" data-mfocus="${k}"><div class="mph"><img src="anh/bt-${k}.jpg" alt="" loading="lazy"></div><b>${n}</b><span>${c}</span></a>`).join("")+`<a class="mu" href="#bao-tang"><div class="mph" style="display:grid;place-items:center;font-family:var(--serif);font-size:2rem;color:var(--ember)">+32</div><b>Xem cả 38 bảo tàng</b><span>Trong nước và nước ngoài</span></a>`;
+}
+document.addEventListener("click",e=>{
+  const g=e.target.closest("a[data-ixg]");if(g){ixGroup=+g.dataset.ixg;if(ixData)$("ix-groups").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.g===ixGroup))}
+  const mf=e.target.closest("a[data-mfocus]");if(mf){e.preventDefault();try{history.pushState(null,"","#bao-tang")}catch(_){}openMuseums(mf.dataset.mfocus);return}
+  const mr=e.target.closest("a[data-mrg]");if(mr){musRg=mr.dataset.mrg;if(museums)$("mus-filter").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.r===musRg))}
+  const q=e.target.closest("a[data-ixq]");if(q){$("q2").value=q.dataset.ixq;setTimeout(()=>runSearch("q2","results2"),0)}
+});
+$("home-q-form").addEventListener("submit",e=>{e.preventDefault();$("q2").value=$("home-q").value;location.hash="tra-cuu";setTimeout(()=>runSearch("q2","results2"),0)});
+async function loadBook(){
+  if(book)return book;
+  book=await fetch("sach/muc-luc.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+  book.byId=Object.fromEntries(book.toc.map(t=>[t.id,t]));buildToc();return book;
+}
+function buildToc(){
+  $("toc").innerHTML=PARTS.map(([p,ids])=>`<div class="part"><div class="pt">${p}</div>${ids.map(id=>`<a href="#doc-${id}" data-id="${id}">${TITLES[id]}</a><div class="sub" data-sub="${id}" hidden></div>`).join("")}</div>`).join("");
+}
+function markToc(id){
+  if(id)$("mbar-t").textContent=TITLES[id];
+  document.querySelectorAll("#toc a[data-id]").forEach(a=>a.dataset.id===id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  document.querySelectorAll("#toc .sub").forEach(s=>{const on=s.dataset.sub===id;s.hidden=!on;
+    if(on&&!s.childElementCount){const t=book.byId[id];s.innerHTML=t.h.filter(h=>h[0]===2).map(h=>`<a href="#doc-${id}-${h[1]}">${escH(h[2])}</a>`).join("")}});
+}
+function highlight(term,nth){
+  const root=$("rprose"),ft=fold(term);if(!ft)return null;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n,k=0;
+  while((n=w.nextNode())){const f=fold(n.nodeValue);let i=f.indexOf(ft);
+    while(i>=0){if(k===nth){const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+ft.length);const m=document.createElement("mark");r.surroundContents(m);return m}k++;i=f.indexOf(ft,i+ft.length)}}
+  return null;
+}
+async function openDoc(id,opt={}){
+  showView("book");
+  try{await loadBook()}catch(e){$("reader").innerHTML=`<p class="loading">Không mở được mục lục sách (${e.message}). Tải lại trang để thử lại.</p>`;return}
+  if(!book.byId[id])id="s00";
+  if(curDoc!==id){
+    $("reader").innerHTML=`<p class="loading">Đang mở ${escH(TITLES[id])}…</p>`;
+    let h;try{h=await fetch(`sach/${id}.html`).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()})}
+    catch(e){$("reader").innerHTML=`<p class="loading">Không tải được chương này (${e.message}). Thử bấm lại vào mục lục.</p>`;return}
+    const i=ORDERDOC.indexOf(id),pv=ORDERDOC[i-1],nx=ORDERDOC[i+1],mins=Math.max(1,Math.round(book.byId[id].n/1100));
+    $("reader").innerHTML=`<header class="rh"><div class="label">${partOf(id)} · khoảng ${mins} phút đọc</div><h1>${TITLES[id]}</h1></header>
+      <div class="prose" id="rprose"${ek("sach-"+id,"html")}>${ev("sach-"+id,"html",h)}</div>
+      <nav class="rnav"><a href="#doc-${pv}" class="${pv?"":"off"}">← ${pv?TITLES[pv]:""}</a><a href="#doc-${nx}" class="${nx?"":"off"}">${nx?TITLES[nx]:""} →</a></nav>`;
+    curDoc=id;markToc(id);
+  }else document.querySelectorAll("#rprose mark").forEach(m=>m.replaceWith(...m.childNodes));
+  let el=null;
+  if(opt.el)el=document.getElementById(opt.el);
+  if(opt.term)el=highlight(opt.term,opt.nth||0);
+  (el||$("reader")).scrollIntoView({block:el?"center":"start"});
+}
+$("reader").addEventListener("click",e=>{
+  const a=e.target.closest("a[data-anchor]");if(!a)return;e.preventDefault();
+  const name=a.dataset.anchor,sec=book&&book.bm[name];if(!sec)return;
+  try{history.pushState(null,"","#doc-"+sec)}catch(_){}
+  openDoc(sec,{el:"bm-"+name});
+});
+/* tìm kiếm */
+let qt;
+$("q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>runSearch("q","results"),220)});
+$("q2").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>runSearch("q2","results2"),220)});
+async function runSearch(qid,bid){
+  const q=$(qid).value.trim(),box=$(bid);
+  if(q.length<2){box.hidden=true;box.innerHTML="";return}
+  if(!index){box.hidden=false;box.innerHTML=`<span class="loading">Đang nạp chỉ mục…</span>`;
+    try{index=await fetch("sach/tim-kiem.json").then(r=>r.json());index.forEach(s=>s.f=fold(s.x))}catch(e){box.innerHTML="Không nạp được chỉ mục tìm kiếm.";return}}
+  const fq=fold(q),out=[];let total=0;
+  for(const s of index){let i=s.f.indexOf(fq),k=0;
+    while(i>=0){total++;if(k<3)out.push({id:s.id,k,snip:s.x.slice(Math.max(0,i-50),i)+"\u0001"+s.x.slice(i,i+q.length)+"\u0002"+s.x.slice(i+q.length,i+q.length+60)});k++;i=s.f.indexOf(fq,i+fq.length)}}
+  box.hidden=false;
+  box.innerHTML=out.length?`<span class="label" style="padding:4px 8px">${total} kết quả</span>`+out.slice(0,40).map(r=>`<a href="#doc-${r.id}" data-k="${r.k}" data-id="${r.id}"><b>${escH(TITLES[r.id])}</b>…${escH(r.snip).replace("\u0001","<mark>").replace("\u0002","</mark>")}…</a>`).join(""):`<span style="padding:6px 8px">Không thấy “${escH(q)}” trong sách.</span>`;
+}
+[["results","q"],["results2","q2"]].forEach(([b,qid])=>$(b).addEventListener("click",e=>{const a=e.target.closest("a[data-id]");if(!a)return;e.preventDefault();
+  try{history.pushState(null,"","#doc-"+a.dataset.id)}catch(_){}
+  openDoc(a.dataset.id,{term:$(qid).value.trim(),nth:+a.dataset.k})}));
+
+/* ===== D. BẢO VẬT VÀ HIỆN VẬT (số liệu lấy từ sách) ===== */
+const ARTS=[
+{id:"bat-bong-hoa-loc",g:"bv",name:"Bát bồng gốm văn hóa Hoa Lộc",line:"Văn hóa Hoa Lộc, khoảng 4.000 – 3.800 năm trước",
+ facts:[["Chất liệu","Đất nung"],["Niên đại","Khoảng 4.000 – 3.800 năm trước"],["Văn hóa","Hoa Lộc, láng giềng sông Mã, cùng thời Phùng Nguyên"],["Nơi lưu giữ","Bảo tàng Gốm thời dựng nước (TP.HCM)"],["Công nhận","Bảo vật quốc gia đợt 14 (03/02/2026)"]],
+ text:"Dáng cân đối, hài hòa giữa lòng bát và chân đế cao loe choãi. Sách xem đây là bảo vật gốm tiêu biểu mở đầu thời đại kim loại, cho thấy mạng lưới tương tác kỹ thuật cùng thời giữa lưu vực sông Mã và sông Hồng.",
+ imgs:[["image192","Bát bồng Hoa Lộc trong tủ trưng bày (IMG-8.03)"]],read:[["s09",null,"Chương 8 · Mục 8.2: hồ sơ bốn bảo vật liên quan"]],docs:[["https://chonthieng.com/hien-vat/bat-bong-gom-van-hoa-hoa-loc/","Bát bồng gốm văn hóa Hoa Lộc · Chốn Thiêng (N30)"]]},
+{id:"binh-dau-ram",g:"bv",name:"Bình gốm Đầu Rằm (Hoàng Tân)",line:"Văn hóa Tràng Kênh, hơn 3.000 năm trước",
+ facts:[["Chất liệu","Đất nung, xương xám đen, phủ áo đỏ sẫm"],["Kích thước","Cao còn lại 25,3 cm"],["Kỹ thuật","Bàn xoay kết hợp nặn tay"],["Văn hóa","Tràng Kênh, tương đương Phùng Nguyên muộn"],["Nơi lưu giữ","Bảo tàng tỉnh Quảng Ninh (Phòng Tiền – Sơ sử)"],["Công nhận","Quyết định 1821/QĐ-TTg ngày 24/12/2018 (đợt 7)"]],
+ text:"Thân có 4 gờ đắp nổi chia tầng, hoa văn chữ S ngược, chấm dải và văn chải theo truyền thống Phùng Nguyên; có dấu vết sứt tang lễ. Sách lưu ý: bình thuộc văn hóa Tràng Kênh, không nên gọi gộp là gốm Phùng Nguyên.",
+ imgs:[["image188","Bình gốm Đầu Rằm · hồ sơ Cục Di sản văn hóa (IMG-8.01)"]],read:[["s09",null,"Chương 8 · Mục 8.1 – 8.2"],["s25",null,"Chương 24 · hồ sơ CAT-BV-01"]],docs:[["https://dsvh.gov.vn/binh-gom-dau-ram-binh-gom-hoang-tan-3086","Bình gốm Đầu Rằm (Bình gốm Hoàng Tân) · Cục Di sản văn hóa (N32)"]]},
+{id:"cho-gom-dong-son",g:"bv",name:"Chõ gốm văn hóa Đông Sơn (chõ Đông Tiến)",line:"Văn hóa Đông Sơn, khoảng 2.500 – 2.000 năm trước",
+ facts:[["Chất liệu","Đất nung, hỏa độ khoảng 800 – 900°C"],["Kích thước","Thuộc loại lớn và nguyên vẹn bậc nhất từng phát hiện"],["Công dụng","Đồ xôi, hấp thực phẩm"],["Nơi lưu giữ","Bảo tàng Gốm thời dựng nước (TP.HCM)"],["Công nhận","Bảo vật quốc gia đợt 13 (12/2024)"]],
+ text:"Chiếc chõ là bằng chứng trực quan khép lại trục chuyển biến 2.000 năm từ Phùng Nguyên đến Đông Sơn ở Chương 7: hỏa độ cao hơn, khổ lớn hơn và gốm chuyển hẳn sang phục vụ đời sống khi đồ đồng thau lên ngôi.",
+ imgs:[["image194","Chõ gốm Đông Tiến, hai góc nhìn (IMG-8.04)"],["image187","Chõ gốm Đông Sơn, góc cao tại triển lãm"],["image106","Bảo vật quốc gia chõ gốm văn hóa Đông Sơn (N47.04)"]],read:[["s09",null,"Chương 8 · Mục 8.2"],["s08",null,"Chương 7 · bốn giai đoạn Tiền Đông Sơn – Đông Sơn"]],docs:[["https://chonthieng.com/hien-vat/cho-gom-dong-tien-cho-gom-dong-son/","Chõ gốm Đông Tiến (chõ gốm Đông Sơn) · Chốn Thiêng (N31)"]]},
+{id:"dau-rong-c7-5201",g:"bv",name:"Đầu rồng thời Trần C7-5201",line:"Thời Trần, thế kỷ XIII",
+ facts:[["Chất liệu","Đất nung"],["Kích thước","Cao 60 cm"],["Niên đại","Thế kỷ XIII"],["Mã đăng ký","1.2014.1.5201"],["Nơi lưu giữ","Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội"],["Công nhận","Quyết định 41/QĐ-TTg ngày 30/01/2023 (đợt 11)"]],
+ text:"Thời Lý – Trần, đất nung trở thành một phần của nghệ thuật kiến trúc, từ viên ngói đến tượng đầu rồng trên bộ mái. Hồ sơ ghi phần bờm có phục nguyên. Sách nhắc: danh hiệu bảo vật thuộc về từng hiện vật, không dùng cho cả dòng gốm.",
+ imgs:[["image278","Đầu rồng C7-5201 (IMG-15.06)"]],read:[["s16","f-img-15-06","Chương 15 · IMG-15.06 và hồ sơ bảo vật"]],docs:[["https://hoangthanhthanglong.vn/khu-trung-tam-hoang-thanh-thang-long-bao-vat-quoc-gia-tai-di-san-the-gioi-nam-2022/","Hồ sơ đầu rồng C7-5201 · Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội [LT10]"],["https://dsvh.gov.vn/thu-tuong-chinh-phu-ky-quyet-dinh-cong-nhan-bao-vat-quoc-gia-dot-11-22090","Quyết định 41/QĐ-TTg, Bảo vật quốc gia đợt 11 · Cục Di sản văn hóa [LT11]"]]},
+{id:"binh-thien-nga",g:"bv",name:"Bình gốm hoa lam vẽ thiên nga",line:"Thời Lê sơ, thế kỷ XV",
+ facts:[["Chất liệu","Gốm hoa lam, vẽ lam coban dưới men"],["Kích thước","Cao 56,5 cm; đường kính miệng 23,8 cm"],["Nơi phát hiện","Tàu cổ Cù Lao Chàm"],["Nơi lưu giữ","Bảo tàng Lịch sử Quốc gia"],["Công nhận","Bảo vật quốc gia"]],
+ text:"Bảo tàng ghi nhận hai hướng quy nguồn: khu lò Chu Đậu và khu lò kinh thành Thăng Long. Chú thích lấy Cù Lao Chàm làm địa điểm phát hiện và để ngỏ nơi sản xuất. Khi khảo tả, chia bề mặt thành miệng và cổ, vai, thân và vùng sát chân đế.",
+ imgs:[["image306","Bình gốm hoa lam vẽ thiên nga (IMG-16.01)"],["image307","Chi tiết mảng thiên nga"]],read:[["s17","f-img-16-01","Chương 16 · IMG-16.01"]],docs:[["https://baotanglichsu.vn/vi/Articles/1001/28550/bao-vat-quoc-gia-binh-gom-hoa-lam-ve-thien-nga.html","Bảo vật quốc gia: Bình gốm hoa lam vẽ thiên nga · Bảo tàng Lịch sử Quốc gia (N03)"]]},
+{id:"lu-huong-men-lam-xam",g:"bv",name:"Lư hương gốm men lam xám",line:"Thời Mạc, khoảng 1588 – 1591",
+ facts:[["Chất liệu","Gốm men lam xám"],["Niên đại","Khoảng 1588 – 1591"],["Người làm","Nhóm đồ thờ của tượng nhân Đặng Huyền Thông (Nam Sách)"],["Sưu tập","An Biên"],["Công nhận","Bảo vật quốc gia"]],
+ text:"Đồ thờ có minh văn thời Mạc là đầu mối xác định niên đại, nơi làm và người cúng tiến. Chương 17 đối chiếu nhóm Đặng Huyền Thông ở Nam Sách với đồ thờ Bát Tràng cùng thời.",
+ imgs:[["image352","Lư hương gốm men lam xám (N20.13)"],["image344","Đồ thờ trong nhóm Đặng Huyền Thông (IMG-17.03)"]],read:[["s18",null,"Chương 17 · Đặng Huyền Thông và nhóm đồ thờ Nam Sách"]],docs:[["https://baotanglichsuquocgia.vn/vi/Articles/3101/69196/djang-huyen-thong-tuong-nhan-gom-tai-hoa-thoi-mac.html","Nguyễn Đình Chiến · Đặng Huyền Thông – Tượng nhân gốm tài hoa thời Mạc [M2]"]]},
+{id:"chum-hiep-an",g:"hs",name:"Chum gốm hoa nâu Hiệp An",line:"Thời Trần, thế kỷ XIII – XIV",
+ facts:[["Chất liệu","Gốm hoa nâu"],["Niên đại","Thời Trần"],["Nơi phát hiện","Hiệp An, Hải Dương"],["Hồ sơ","Cục Di sản văn hóa; sách ghi là hồ sơ bảo vật, cần đối chiếu số quyết định"]],
+ text:"Chương 15 đặt chum Hiệp An cạnh chum 2011.42 của The Met để so hai hồ sơ gốm hoa nâu. Trình tự chế tác cần mô tả theo dấu vết trên từng hiện vật.",
+ imgs:[["image276","Chum gốm hoa nâu Hiệp An (IMG-15.04)"],["image289","Chum gốm hoa nâu Hiệp An (N34.01)"]],read:[["s16","f-img-15-04","Chương 15 · IMG-15.04: hai hồ sơ gốm hoa nâu"]],docs:[["https://dsvh.gov.vn/chum-gom-hoa-nau-hiep-an-thoi-tran-hai-duong-22209","Chum gốm hoa nâu Hiệp An thời Trần, Hải Dương · Cục Di sản văn hóa (N34)"]]},
+{id:"chan-den-lu-huong-hung-tri",g:"hs",name:"Bộ chân đèn và lư hương Hưng Trị 3",line:"Thời Mạc, năm 1590",
+ facts:[["Niên đại","Ngày 20 tháng 8 năm Hưng Trị thứ ba (1590)"],["Kích thước","Chân đèn cao 76 cm; lư hương cao 40,4 cm"],["Nơi phát hiện","Chân đèn ở đình Cự Trữ; lư hương ở chùa Cổ Chất"],["Số đăng ký","BTNĐ 93/SS:77 và BTNĐ 1308/SS:478"],["Đầu mối","Bảo tàng tỉnh Nam Định (theo hồ sơ)"]],
+ text:"Hai món cùng ghi một ngày tạo tác, cho phép nhìn gốm thời Mạc từ ba phía: người thợ, cộng đồng đặt hoặc cúng tiến đồ thờ, và di tích tiếp nhận. Chương 17 lấy bộ này làm mốc để đối chiếu với Chu Đậu và Bát Tràng.",
+ imgs:[["image340","Chân đèn và lư hương Hưng Trị 3 (IMG-17.01)"],["image341","Bộ chân đèn và lư hương (N33.01)"]],read:[["s18",null,"Chương 17 · Mục 17.2"]],docs:[["https://dsvh.gov.vn/bo-chan-den-va-lu-huong-3050","Bộ chân đèn và lư hương · Cục Di sản văn hóa [M1]"]]},
+{id:"chan-den-dang-huyen-thong",g:"hs",name:"Chân đèn gốm men lam xám của Đặng Huyền Thông",line:"Thời Mạc, thế kỷ XVI",
+ facts:[["Chất liệu","Gốm men lam xám, có minh văn"],["Người làm","Tượng nhân Đặng Huyền Thông"],["Nơi lưu giữ","Bảo tàng Lịch sử Quốc gia"]],
+ text:"Minh văn trên chân đèn ghi tên người thợ và quan hệ đặt hàng, cúng tiến. Sách dùng chân đèn này để đọc mạng lưới đặt hàng đồ thờ thời Mạc.",
+ imgs:[["image31","Chân đèn gốm men lam xám (IMG-2.14)"],["image32","Minh văn trên chân đèn"]],read:[["s18",null,"Chương 17 · nhóm đồ thờ Nam Sách"]],docs:[["https://baotanglichsu.vn/vi/Articles/3101/19995/chan-djen-gom-men-lam-xam-co-minh-van-cua-djang-huyen-thong.html","Chân đèn gốm men lam xám có minh văn của Đặng Huyền Thông · BTLSQG (N15)"]]},
+{id:"cat-pn-01",g:"pn",name:"Bình miệng loe thân phình tròn",line:"Văn hóa Phùng Nguyên, khoảng 4.000 – 3.500 năm trước",
+ facts:[["Mã hồ sơ","CAT-PN-01 · IMG-5.01"],["Chất liệu","Gốm mịn"],["Kỹ thuật","Bàn xoay, bàn dập ở đáy; nung khoảng 650 – 750°C"],["Hoa văn","Gờ khía cách mép 1,3 – 1,5 cm; cổ khắc chữ S và nét phẩy; vai tam giác đối chiều, miết nhẵn; đáy văn thừng"],["Nơi lưu giữ","Bảo tàng Lịch sử Quốc gia, Bảo tàng Hùng Vương"]],
+ text:"Hồ sơ khảo tả mẫu cho dáng bình loại I. Bốn điểm cần chỉ ra khi trình bày: gờ khía ở mép, chữ S đối xứng quay ở cổ, tam giác đối chiều và băng miết ở vai, vùng văn thừng chống trượt ở đáy.",
+ imgs:[["image85","Bản vẽ loại I · bình miệng loe, thân phình (N17.01)"],["image2","Đồ gốm Phùng Nguyên trong tủ trưng bày BTLSQG"]],read:[["s06",null,"Chương 5 · loại hình học gốm Phùng Nguyên"],["s25",null,"Chương 24 · Mục 24.3"]],docs:[]},
+{id:"cat-pn-02",g:"pn",name:"Bát bồng gốm mịn Phùng Nguyên",line:"Văn hóa Phùng Nguyên, khoảng 4.000 – 3.500 năm trước",
+ facts:[["Mã hồ sơ","CAT-PN-02 · IMG-5.02"],["Chất liệu","Gốm mịn, miết láng, phủ áo gốm"],["Kỹ thuật","Vuốt rời thân và chân đế rồi chắp ghép khi đất dẻo cứng"],["Hoa văn","Băng khắc vạch – chấm dải quanh thân ngoài; chân đế trổ lỗ"],["Nơi lưu giữ","BTLSQG, Bảo tàng Hùng Vương, Bảo tàng Gốm thời dựng nước"]],
+ text:"Bốn điểm cần chỉ ra: tỷ lệ đối trọng giữa miệng và đế, mạch chắp ghép, tương phản giữa vùng nhẵn và vùng nhám, gờ nổi và lỗ trổ ở chân đế.",
+ imgs:[["image67","Đồ gốm chân đế, tư liệu Xóm Rền (N62)"],["image79","Hiện vật chân cao trong tủ gốm Phùng Nguyên"]],read:[["s06",null,"Chương 5"],["s05",null,"Chương 4 · vuốt rời và chắp ghép"]],docs:[]},
+{id:"cat-pn-03",g:"pn",name:"Chạc gốm Phùng Nguyên",line:"Văn hóa Phùng Nguyên, khoảng 4.000 – 3.500 năm trước",
+ facts:[["Mã hồ sơ","CAT-PN-03 · IMG-5.05"],["Chất liệu","Gốm thô pha nhiều cát sạn, thành dày"],["Kỹ thuật","Nặn tay"],["Hình dáng","Cốc loe rỗng ở trên; năm kiểu chân: chân phụ, lỗ ở đáy cốc, mũi hài, có quai, dáng chiếc ủng"],["Nơi lưu giữ","Bảo tàng Lịch sử Quốc gia, Bảo tàng Hùng Vương"]],
+ text:"Công dụng còn để ngỏ với ba giả thuyết: chân bếp, vật ủ than, hoặc dùng vào nhiều việc. Cốt thô dày chịu nhiệt và lỗ thông khí là hai điểm cần khảo tả kỹ.",
+ imgs:[["image109","Chạc có chân phụ · bản vẽ (N19.01)"],["image110","Chạc có lỗ ở đáy cốc"],["image111","Chạc có mũi cong hếch"],["image112","Chạc có quai"],["image113","Chạc dáng chiếc ủng"]],read:[["s06",null,"Chương 5 · Mục 5.3"]],docs:[["https://baotanglichsu.vn/vi/Articles/3101/70842/loai-hinh-chan-chac-trong-djo-gom-van-hoa-phung-nguyen.html","Loại hình chân chạc trong đồ gốm văn hóa Phùng Nguyên · BTLSQG (N19)"]]},
+{id:"cat-pn-04",g:"pn",name:"Bình miệng vuông Lũng Hòa",line:"Văn hóa Phùng Nguyên, độc bản",
+ facts:[["Mã hồ sơ","CAT-PN-04 · IMG-5.06"],["Chất liệu","Gốm mịn hoặc bán mịn"],["Kỹ thuật","Vuốt thân tròn, uốn nặn tay miệng bốn cạnh vuông hơi võng"],["Hoa văn","In văn ô vuông kết hợp khắc vạch – chấm dải"],["Nơi phát hiện","Mộ táng Lũng Hòa (Vĩnh Phúc)"],["Nơi lưu giữ","Cần kiểm tra: BTLSQG hoặc Bảo tàng Vĩnh Phúc"]],
+ text:"Miệng vuông bốn cạnh phá vỡ khuôn tròn xoay quen thuộc của gốm Phùng Nguyên. Bối cảnh mộ táng Lũng Hòa là điểm cần nêu khi trình bày.",
+ imgs:[["image90","Bản vẽ loại V · bình miệng vuông, Lũng Hòa (N17.06)"]],read:[["s06",null,"Chương 5"]],docs:[]},
+{id:"cat-pn-05",g:"pn",name:"Bình tạo hình bò",line:"Văn hóa Phùng Nguyên, khoảng 4.000 – 3.800 năm trước",
+ facts:[["Mã hồ sơ","CAT-PN-05 · IMG-5.08"],["Chất liệu","Gốm mịn"],["Tạo hình","Nặn tượng con bò nguyên khối, băng chữ S nối tiếp khắc sắc nét dọc thân"],["Nơi lưu giữ","Bảo tàng Gốm thời dựng nước (triển lãm 08/2026)"]],
+ text:"Hiện vật độc bản, hiếm gặp kiểu tạo hình động vật trong gốm Tiền Đông Sơn. Đầu và thân bò gợi liên hệ với nông nghiệp; băng chữ S theo đúng chuẩn Phùng Nguyên.",
+ imgs:[["image100","Bình tạo hình bò (N47.06)"],["image108","Bình tạo hình bò, góc khác"]],read:[["s06",null,"Chương 5"],["s25",null,"Chương 24 · Mục 24.3"]],docs:[["https://www.trithucthoidaiso.vn/tri-thuc-so/trien-lam-%E2%80%9Cbau-vat-tu-coi-nguon%E2%80%9D-co-vat-nghin-nam-ke-chuyen-nguoi-viet-xua-192752.html","Triển lãm “Báu vật từ Cội nguồn” · Tri thức & Thời đại (N47)"]]}
+];
+const AG={bv:"Bảo vật quốc gia",hs:"Hồ sơ hiện vật",pn:"Hồ sơ mẫu Phùng Nguyên"};
+const artById=Object.fromEntries(ARTS.map(a=>[a.id,a]));
+let artFilter="all",artTab="gt";
+const imgSrc=f=>`anh/${f}.jpg`;
+function renderArtList(){
+  $("art-filter").innerHTML=[["all","Tất cả ("+ARTS.length+")"],...Object.entries(AG).map(([k,v])=>[k,`${v} (${ARTS.filter(a=>a.g===k).length})`])].map(([k,v])=>`<button class="chip" data-f="${k}" aria-pressed="${k===artFilter}">${v}</button>`).join("");
+  $("art-grid").innerHTML=ARTS.filter(a=>artFilter==="all"||a.g===artFilter).map(a=>`<a class="acard" href="#hv-${a.id}"><div class="im"><img src="${imgSrc(a.imgs[0][0])}" alt="${escH(a.name)}" loading="lazy"></div><div class="tx"><span class="badge${a.g==="bv"?"":" alt"}">${AG[a.g]}</span><h3>${a.name}</h3><p>${a.line}</p></div></a>`).join("");
+}
+$("art-filter").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;artFilter=b.dataset.f;renderArtList()});
+function openArtList(){showView("art");$("art-list").hidden=false;$("art-detail").hidden=true;renderArtList()}
+function openArt(id){
+  const a=artById[id];if(!a){openArtList();return}
+  showView("art");$("art-list").hidden=true;$("art-detail").hidden=false;
+  const list=ARTS,i=list.indexOf(a),pv=list[i-1],nx=list[i+1];
+  const panes={
+    gt:`<div class="ahero"><img src="${imgSrc(a.imgs[0][0])}" alt="${escH(a.name)}"></div><span class="badge${a.g==="bv"?"":" alt"}">${AG[a.g]}</span><h2>${a.name}</h2><dl class="afacts">${a.facts.map(([k,v],i)=>`<dt>${k}:</dt><dd${ek("hv-"+a.id,"f"+i)}>${ev("hv-"+a.id,"f"+i,v)}</dd>`).join("")}</dl><p class="atext"${ek("hv-"+a.id,"text")}>${ev("hv-"+a.id,"text",a.text)}</p>`,
+    ha:`<h2>${a.name}</h2><div class="agal">${a.imgs.map(([f,c])=>`<figure><div class="ph"><img src="${imgSrc(f)}" alt="${escH(c)}" loading="lazy"></div><figcaption>${c}${LINKGOC[f]?` <a class="lg" href="${LINKGOC[f]}" target="_blank" rel="noopener">Link gốc ↗</a>`:""}</figcaption></figure>`).join("")}</div>`,
+    nc:`<h2>${a.name}</h2><p class="atext">Phân tích chi tiết hiện vật này nằm trong sách (phần B). Bấm để mở đúng chương:</p><ul class="alinks">${a.read.map(([s,el,l])=>`<li><a href="#doc-${s}${el?"-"+el:""}"><span class="badge">B</span><span>${l}<br><small>${TITLES[s]}</small></span></a></li>`).join("")}<li><a href="#tra-cuu" data-ixq="${a.name.split(/ [(–]/)[0]}"><span class="badge alt">C</span><span>Tìm “${a.name.split(/ [(–]/)[0]}” trong toàn văn<br><small>C · Tra cứu</small></span></a></li></ul>`,
+    tl:`<h2>${a.name}</h2>${a.docs.length?`<ul class="alinks">${a.docs.map(([u,l])=>`<li><a href="${u}" target="_blank" rel="noopener"><span class="badge alt">↗</span><span>${l}<br><small>${u.replace(/^https?:\/\/(www\.)?/,"").split("/")[0]}</small></span></a></li>`).join("")}</ul>`:`<p class="atext">Sách chưa ghi đường dẫn tài liệu riêng cho hồ sơ này; xem nguồn trong chương ở mục Nghiên cứu.</p>`}`
+  };
+  const TABN=[["gt","Giới thiệu"],["ha","Hình ảnh"],["nc","Nghiên cứu"],["tl","Tài liệu"]];
+  $("art-detail").innerHTML=`<div class="adet"><nav class="arail" role="tablist">${TABN.map(([k,v])=>`<button role="tab" data-t="${k}" aria-selected="${k===artTab}">${v}</button>`).join("")}<a href="#hien-vat">← Tất cả</a></nav>
+    <div class="amain"><div class="crumb"><a href="#hien-vat">Bảo vật và hiện vật</a> › ${a.name}</div><div id="apane">${panes[artTab]}</div>
+    <nav class="anav"><a href="#hv-${pv?pv.id:""}" style="${pv?"":"visibility:hidden"}">← ${pv?pv.name:""}</a><a href="#hv-${nx?nx.id:""}" style="${nx?"":"visibility:hidden"}">${nx?nx.name:""} →</a></nav></div></div>`;
+  $("art-detail").querySelector(".arail").onclick=e=>{const b=e.target.closest("button");if(!b)return;artTab=b.dataset.t;
+    $("art-detail").querySelectorAll(".arail button").forEach(x=>x.setAttribute("aria-selected",x===b));$("apane").innerHTML=panes[artTab]};
+  scrollTo(0,0);
+}
+
+/* ===== E. BẢO TÀNG ===== */
+const MRG={bac:"Hà Nội và miền Bắc",trung:"Miền Trung và Tây Nguyên",nam:"TP.HCM và miền Nam",ngoai:"Nước ngoài"};
+let museums=null,musRg="all";
+async function openMuseums(focus){
+  showView("mus");
+  if(!museums){try{museums=await fetch("sach/bao-tang.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});await loadBook()}catch(e){$("mus-grid").innerHTML=`<p class="loading">Không nạp được danh mục bảo tàng (${e.message}).</p>`;return}
+    museums.forEach(m=>m.f=fold(m.n+" "+m.city+" "+m.addr));
+    $("mus-filter").innerHTML=[["all",`Tất cả (${museums.length})`],...Object.entries(MRG).map(([k,v])=>[k,`${v} (${museums.filter(m=>m.rg===k).length})`])].map(([k,v])=>`<button class="chip" data-r="${k}" aria-pressed="${k===musRg}">${v}</button>`).join("");
+    $("mus-filter").onclick=e=>{const b=e.target.closest("button");if(!b)return;musRg=b.dataset.r;$("mus-filter").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderMuseums()};
+    $("mus-q").oninput=renderMuseums;
+  }
+  renderMuseums();
+  if(focus){const el=$("m-"+focus);if(el)el.scrollIntoView({block:"start"})}
+}
+function renderMuseums(){
+  const f=fold($("mus-q").value.trim());
+  const list=museums.filter(m=>(musRg==="all"||m.rg===musRg)&&(!f||m.f.includes(f)));
+  const card=m=>{
+    const ch=Object.entries(m.h).filter(([s])=>TITLES[s]).sort((a,b)=>ORDERDOC.indexOf(a[0])-ORDERDOC.indexOf(b[0]));
+    const im=m.imgs.slice(0,3);
+    const P=m.photo;
+    const hero=P?`<div class="im one"><img src="anh/${P.f}.jpg" alt="${escH(m.n)}" loading="lazy"><a class="credit" href="${P.url}" target="_blank" rel="noopener">Ảnh: ${escH(P.by)} · ${escH(P.lic)} ↗</a></div>`
+      :`<div class="im">${im.length?im.map(x=>`<img src="anh/${x}.jpg" alt="Hiện vật tại ${escH(m.n)}" loading="lazy">`).join(""):`<div class="ph0">${m.n.replace(/^(Bảo tàng|Musée|The|Trung tâm Bảo tồn Di sản)\s+/,"").split(/[\s,(]/)[0]}</div>`}</div>`;
+    const strip=P&&im.length?`<div class="sub">Hiện vật trong sách chụp tại đây</div><div class="mstrip">${im.map(x=>`<img src="anh/${x}.jpg" alt="" loading="lazy">`).join("")}</div>`:"";
+    return `<article class="mcard" id="m-${m.id}">${hero}
+      <div class="tx"><div class="city">${MRG[m.rg]} · ${m.city}</div><h3>${m.n}</h3>
+      <div class="addr"><span${ek("bt-"+m.id,"addr")}>${ev("bt-"+m.id,"addr",m.addr)}</span>${m.src==="bs"?`<span class="chk" title="Địa chỉ bổ sung ngoài sách">cần đối chiếu</span>`:""}</div>
+      <p class="note"${ek("bt-"+m.id,"note")}>${ev("bt-"+m.id,"note",m.note)}</p>
+      ${m.web.length?`<div class="ws">${m.web.map(([u,l])=>`<a class="lg" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join("")}</div>`:""}
+      ${strip}
+      ${ch.length?`<div class="sub">Nhắc tới trong sách</div><div class="chs">${ch.map(([s,n])=>`<a href="#doc-${s}" data-s="${s}" data-q="${escH(m.q)}" title="${escH(TITLES[s])}">${shortT(s)} (${n})</a>`).join("")}</div>`:""}
+      </div></article>`};
+  $("mus-grid").innerHTML=list.length?(musRg==="all"&&!f?Object.entries(MRG).map(([k,v])=>`<h2 class="mus-grp">${v}</h2>`+list.filter(m=>m.rg===k).map(card).join("")).join(""):list.map(card).join("")):`<p class="loading">Không có bảo tàng nào khớp.</p>`;
+}
+$("mus-grid").addEventListener("click",e=>{const a=e.target.closest("a[data-s]");if(!a)return;e.preventDefault();
+  try{history.pushState(null,"","#doc-"+a.dataset.s)}catch(_){}openDoc(a.dataset.s,{term:a.dataset.q})});
+
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h==="bao-tang"){openMuseums();return}
+  if(h==="hien-vat"){openArtList();return}
+  if(h.startsWith("hv-")){artTab="gt";openArt(h.slice(3));return}
+  const m=h.match(/^doc-(s\d\d)(?:-([\w-]+))?$/);
+  if(m){openDoc(m[1],m[2]?{el:m[2]}:{});return}
+  if(h==="sach"){openOverview();return}
+  if(h==="tra-cuu"){openIndex();return}
+  if(h==="nghien-cuu"){showView("map");setHash();return}
+  if(byId[h]){showView("map");if(h!==sel)select(h);else setHash();return}
+  showView("home");
+}
+
+document.getElementById("edit-toggle").onclick=()=>setEditing(!editing);
+document.getElementById("edit-save").onclick=saveEdits;
+document.getElementById("edit-cancel").onclick=cancelEdits;
+document.getElementById("edit-reset").onclick=resetPage;
+document.addEventListener("click",e=>{if(editing&&e.target.closest("[contenteditable] a")){e.preventDefault();e.stopPropagation()}},true);
+addEventListener("beforeunload",e=>{if(editing&&[...ORIG].some(([el,o])=>el.isConnected&&el.innerHTML!==o)){e.preventDefault()}});
+buildControls();buildTimeline();buildMap();buildHome();initEdit();
+sel=byId[(location.hash||"").slice(1)]?location.hash.slice(1):"phung-nguyen";
+refresh();
+route();
+addEventListener("hashchange",route);
+</script>
+
+</body>
+</html>
